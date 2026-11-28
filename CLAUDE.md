@@ -16,13 +16,14 @@ Updated 2026-11-28. Sections 1–23 below are the **original specification**. Th
 
 ## Released
 
-`0.1.0`–`0.3.0` are on NuGet. All packages share one version.
+`0.1.0`–`0.4.0` are on NuGet. All packages share one version.
 
 | Package (`Dotnetstore.IntegrationFlow.*`) | Provides | References |
 |---|---|---|
 | `Core` | Contracts, exceptions, message log abstractions | none |
 | `Engine` | Builder, dependency graph, lifecycle, readiness, telemetry | Core |
 | `PostgreSql` | PostgreSQL container and data reset | Core |
+| `SqlServer` | SQL Server container and data reset | Core |
 | `RabbitMQ` | RabbitMQ container, publishing, broker observation | Core |
 | `MassTransit` | In-process observation of a MassTransit v8 bus | Core |
 | `Testing` | Event, ordering and eventual assertions | Core, Engine |
@@ -42,10 +43,11 @@ Samples: `samples/OrderWorkflow` and `samples/MassTransitOrders`. Shared interna
 - There is no `Diagnostics` package and no `WithDiagnostics()`. Subscribe to the names in `IntegrationFlowDiagnostics` (ADR 0014).
 - There is no `environment.Events` or `environment.Messaging`. Assertions work on an `IMessageLog` from an observer.
 - MassTransit is v8 only, because v9 is commercial (ADRs 0016–0018).
+- SQL Server was deferred in the specification and has since been built (ADR 0019).
 
 ## Not built
 
-SQL Server, HTTP mocking, Aspire, NUnit, a .NET 11 target, benchmarks and compatibility tests across versions. Do not start one without being asked.
+HTTP mocking, Aspire, NUnit, a .NET 11 target, benchmarks and compatibility tests across versions. Do not start one without being asked.
 
 ## Working
 
