@@ -7,3 +7,5 @@ Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.MassTransitObserver(
 Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.Published.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
 Dotnetstore.IntegrationFlow.MassTransitServiceCollectionExtensions
 static Dotnetstore.IntegrationFlow.MassTransitServiceCollectionExtensions.AddMassTransitObserver(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver! observer) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.Attempts.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
+Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.OutboxDelivered.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
