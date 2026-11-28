@@ -2,11 +2,63 @@
 
 > **Product:** IntegrationFlow  
 > **Category:** .NET Distributed Integration Testing  
-> **Status:** Initial architecture and implementation specification  
+> **Status:** Released; see section 0 for the current state  
 > **Primary language:** C#  
 > **Primary framework:** .NET 10 LTS  
-> **License:** MIT (proposed)  
+> **License:** MIT  
 > **Goal:** Build a popular, extensible, open-source .NET testing ecosystem.
+
+---
+
+# 0. Current state (read this first)
+
+Updated 2026-11-28. Sections 1–23 below are the **original specification**. They still describe the vision and the rules to follow, but their code samples are design targets, not the actual API. Where they differ from this section or from an accepted decision record, those win.
+
+## Released
+
+`0.1.0`–`0.3.0` are on NuGet. All packages share one version.
+
+| Package (`Dotnetstore.IntegrationFlow.*`) | Provides | References |
+|---|---|---|
+| `Core` | Contracts, exceptions, message log abstractions | none |
+| `Engine` | Builder, dependency graph, lifecycle, readiness, telemetry | Core |
+| `PostgreSql` | PostgreSQL container and data reset | Core |
+| `RabbitMQ` | RabbitMQ container, publishing, broker observation | Core |
+| `MassTransit` | In-process observation of a MassTransit v8 bus | Core |
+| `Testing` | Event, ordering and eventual assertions | Core, Engine |
+| `Testing.Xunit` | xUnit v3 fixture | Testing |
+
+Samples: `samples/OrderWorkflow` and `samples/MassTransitOrders`. Shared internal source is in `shared/`.
+
+## Where the truth is
+
+- Decisions: `docs/architecture/decisions/`. Plan and reference table: `docs/architecture/implementation-plan.md`.
+- Public API: `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt` in each project under `src/`.
+- Usage: `docs/`. Changes: `CHANGELOG.md`.
+
+## Where the specification no longer applies
+
+- Providers reference Core only, not Engine (ADR 0001).
+- There is no `Diagnostics` package and no `WithDiagnostics()`. Subscribe to the names in `IntegrationFlowDiagnostics` (ADR 0014).
+- There is no `environment.Events` or `environment.Messaging`. Assertions work on an `IMessageLog` from an observer.
+- MassTransit is v8 only, because v9 is commercial (ADRs 0016–0018).
+
+## Not built
+
+SQL Server, HTTP mocking, Aspire, NUnit, a .NET 11 target, benchmarks and compatibility tests across versions. Do not start one without being asked.
+
+## Working
+
+```sh
+dotnet build                      # warnings are errors
+dotnet test                       # needs Docker with Linux containers
+dotnet test --filter-not-trait "Category=Docker" --ignore-exit-code 8
+dotnet format --verify-no-changes
+```
+
+- Work on a branch and open a pull request. The maintainer merges.
+- Record new public members in `PublicAPI.Unshipped.txt`; the build fails otherwise.
+- Releasing: see `CONTRIBUTING.md`. Only the maintainer publishes a release.
 
 ---
 
@@ -131,7 +183,7 @@ Use the following technology choices unless there is a documented reason to chan
 | Testcontainers for .NET | Container lifecycle |
 | Respawn | Database reset |
 | RabbitMQ.Client | RabbitMQ integration |
-| MassTransit | Messaging adapter |
+| MassTransit | Messaging adapter (v8 only; v9 is commercial) |
 | WireMock.Net | HTTP mocking |
 | OpenTelemetry | Diagnostics |
 | xUnit | Initial testing framework |
@@ -143,7 +195,7 @@ Use Central Package Management through Directory.Packages.props.
 
 Keep third-party dependencies up to date, but verify compatibility before upgrading.
 
-Avoid introducing dependencies into IntegrationFlow.Core unless absolutely necessary.
+Avoid introducing dependencies into Dotnetstore.IntegrationFlow.Core unless absolutely necessary.
 
 ---
 
@@ -164,7 +216,7 @@ The architecture consists of:
 
 Project:
 
-IntegrationFlow.Core
+Dotnetstore.IntegrationFlow.Core
 
 Responsibilities:
 
@@ -191,7 +243,7 @@ Core must not depend on:
 
 Project:
 
-IntegrationFlow.Engine
+Dotnetstore.IntegrationFlow.Engine
 
 Responsibilities:
 
@@ -212,7 +264,7 @@ Engine depends on Core.
 
 Project:
 
-IntegrationFlow.Testing
+Dotnetstore.IntegrationFlow.Testing
 
 Responsibilities:
 
@@ -242,9 +294,11 @@ Providers must not create dependencies on unrelated providers.
 
 ## 4.5 Diagnostics
 
+> Not created: see ADR 0014.
+
 Project:
 
-IntegrationFlow.Diagnostics
+Dotnetstore.IntegrationFlow.Diagnostics
 
 Responsibilities:
 
@@ -268,26 +322,26 @@ Use the following proposed repository layout:
 IntegrationFlow/
 │
 ├── src/
-│   ├── IntegrationFlow.Core/
-│   ├── IntegrationFlow.Engine/
-│   ├── IntegrationFlow.Testing/
-│   ├── IntegrationFlow.Testing.Xunit/
-│   ├── IntegrationFlow.PostgreSql/
-│   ├── IntegrationFlow.SqlServer/
-│   ├── IntegrationFlow.RabbitMQ/
-│   ├── IntegrationFlow.MassTransit/
-│   ├── IntegrationFlow.Http/
-│   ├── IntegrationFlow.Aspire/
-│   └── IntegrationFlow.Diagnostics/
+│   ├── Dotnetstore.IntegrationFlow.Core/
+│   ├── Dotnetstore.IntegrationFlow.Engine/
+│   ├── Dotnetstore.IntegrationFlow.Testing/
+│   ├── Dotnetstore.IntegrationFlow.Testing.Xunit/
+│   ├── Dotnetstore.IntegrationFlow.PostgreSql/
+│   ├── Dotnetstore.IntegrationFlow.SqlServer/
+│   ├── Dotnetstore.IntegrationFlow.RabbitMQ/
+│   ├── Dotnetstore.IntegrationFlow.MassTransit/
+│   ├── Dotnetstore.IntegrationFlow.Http/
+│   ├── Dotnetstore.IntegrationFlow.Aspire/
+│   └── Dotnetstore.IntegrationFlow.Diagnostics/
 │
 ├── tests/
-│   ├── IntegrationFlow.Core.Tests/
-│   ├── IntegrationFlow.Engine.Tests/
-│   ├── IntegrationFlow.Testing.Tests/
-│   ├── IntegrationFlow.PostgreSql.Tests/
-│   ├── IntegrationFlow.RabbitMQ.Tests/
-│   ├── IntegrationFlow.MassTransit.Tests/
-│   └── IntegrationFlow.EndToEnd.Tests/
+│   ├── Dotnetstore.IntegrationFlow.Core.Tests/
+│   ├── Dotnetstore.IntegrationFlow.Engine.Tests/
+│   ├── Dotnetstore.IntegrationFlow.Testing.Tests/
+│   ├── Dotnetstore.IntegrationFlow.PostgreSql.Tests/
+│   ├── Dotnetstore.IntegrationFlow.RabbitMQ.Tests/
+│   ├── Dotnetstore.IntegrationFlow.MassTransit.Tests/
+│   └── Dotnetstore.IntegrationFlow.EndToEnd.Tests/
 │
 ├── samples/
 │   ├── BasicApi/
@@ -312,7 +366,7 @@ IntegrationFlow/
 ├── Directory.Build.props
 ├── Directory.Packages.props
 ├── global.json
-├── IntegrationFlow.sln
+├── Dotnetstore.IntegrationFlow.slnx
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
@@ -557,7 +611,7 @@ The implementation must:
 
 Package:
 
-IntegrationFlow.PostgreSql
+Dotnetstore.IntegrationFlow.PostgreSql
 
 Dependency:
 
@@ -625,7 +679,7 @@ Document transaction, migration and schema considerations.
 
 Package:
 
-IntegrationFlow.RabbitMQ
+Dotnetstore.IntegrationFlow.RabbitMQ
 
 Dependency:
 
@@ -722,7 +776,7 @@ Clearly document delivery guarantees and possible limitations.
 
 Package:
 
-IntegrationFlow.MassTransit
+Dotnetstore.IntegrationFlow.MassTransit
 
 MassTransit must be an optional adapter.
 
@@ -823,7 +877,7 @@ The exact implementation and message collection semantics must be designed and t
 
 Package:
 
-IntegrationFlow.Testing.Xunit
+Dotnetstore.IntegrationFlow.Testing.Xunit
 
 Start with xUnit integration.
 
@@ -868,7 +922,7 @@ Keep the framework compatible with normal xUnit execution.
 
 Package:
 
-IntegrationFlow.Diagnostics
+Dotnetstore.IntegrationFlow.Diagnostics
 
 Use:
 
@@ -898,7 +952,7 @@ Do not log credentials, secrets or sensitive message payloads by default.
 
 Package:
 
-IntegrationFlow.Aspire
+Dotnetstore.IntegrationFlow.Aspire
 
 Aspire is optional.
 
@@ -928,17 +982,17 @@ Use official Aspire APIs rather than creating a parallel orchestration engine fo
 Official NuGet packages:
 
 ```text
-IntegrationFlow.Core
-IntegrationFlow.Engine
-IntegrationFlow.Testing
-IntegrationFlow.Testing.Xunit
-IntegrationFlow.PostgreSql
-IntegrationFlow.SqlServer
-IntegrationFlow.RabbitMQ
-IntegrationFlow.MassTransit
-IntegrationFlow.Http
-IntegrationFlow.Aspire
-IntegrationFlow.Diagnostics
+Dotnetstore.IntegrationFlow.Core
+Dotnetstore.IntegrationFlow.Engine
+Dotnetstore.IntegrationFlow.Testing
+Dotnetstore.IntegrationFlow.Testing.Xunit
+Dotnetstore.IntegrationFlow.PostgreSql
+Dotnetstore.IntegrationFlow.SqlServer
+Dotnetstore.IntegrationFlow.RabbitMQ
+Dotnetstore.IntegrationFlow.MassTransit
+Dotnetstore.IntegrationFlow.Http
+Dotnetstore.IntegrationFlow.Aspire
+Dotnetstore.IntegrationFlow.Diagnostics
 ```
 
 All official packages should initially follow the same version number.
@@ -946,11 +1000,11 @@ All official packages should initially follow the same version number.
 Example:
 
 ```text
-IntegrationFlow.Core          1.0.0
-IntegrationFlow.Engine        1.0.0
-IntegrationFlow.Testing       1.0.0
-IntegrationFlow.PostgreSql    1.0.0
-IntegrationFlow.RabbitMQ      1.0.0
+Dotnetstore.IntegrationFlow.Core          1.0.0
+Dotnetstore.IntegrationFlow.Engine        1.0.0
+Dotnetstore.IntegrationFlow.Testing       1.0.0
+Dotnetstore.IntegrationFlow.PostgreSql    1.0.0
+Dotnetstore.IntegrationFlow.RabbitMQ      1.0.0
 ```
 
 Dependency rules:
@@ -959,9 +1013,9 @@ Dependency rules:
 2. Engine depends on Core.
 3. Testing depends on Engine and Core.
 4. xUnit adapter depends on Testing.
-5. PostgreSQL provider depends on Core and Engine.
-6. RabbitMQ provider depends on Core and Engine.
-7. MassTransit adapter depends on the messaging abstractions and relevant RabbitMQ integration where required.
+5. PostgreSQL provider depends on Core only (ADR 0001).
+6. RabbitMQ provider depends on Core only (ADR 0001).
+7. MassTransit adapter depends on the messaging abstractions in Core only.
 8. HTTP provider must not depend on database providers.
 9. Aspire adapter must not be required for ordinary environments.
 10. Diagnostics must remain optional.
@@ -1098,6 +1152,8 @@ The entire scenario must run automatically and reliably.
 ---
 
 # 18. Implementation Roadmap
+
+> Sprints 1–8 are done, with the differences listed in section 0.
 
 Implement the project incrementally.
 
@@ -1364,36 +1420,6 @@ Never publish a NuGet package without explicit authorization.
 
 # 23. First Task for Claude Code
 
-Start by analyzing this specification and proposing a concrete implementation plan.
-
-Do not implement the entire framework immediately.
-
-Your first deliverable should include:
-
-1. Architecture review.
-2. Proposed final project structure.
-3. Exact project references.
-4. Initial NuGet dependency versions.
-5. Core interfaces and enums.
-6. Environment lifecycle design.
-7. Dependency graph design.
-8. DI registration design.
-9. Unit testing strategy.
-10. Initial implementation milestones.
-
-Pay special attention to:
-
-- Resource ownership.
-- Partial startup failures.
-- Concurrent startup and shutdown.
-- Async disposal.
-- Cancellation semantics.
-- Dependency graph validation.
-- Provider extensibility.
-- Public API stability.
-
-After presenting the implementation plan, wait for approval before making major architectural changes.
-
-Once approved, begin with Core and Engine.
+Done: the plan was approved and implemented. Start from section 0.
 
 **The primary objective is not to build the largest possible testing framework. It is to build the most pleasant and reliable developer experience for testing distributed .NET applications.**

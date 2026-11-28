@@ -2,7 +2,17 @@
 
 `Dotnetstore.IntegrationFlow.MassTransit` records what a MassTransit bus publishes and consumes, using MassTransit's own observers. The event assertions work on its logs.
 
-It supports **MassTransit v8** only. v9 is commercially licensed and is not supported; the package limits the dependency to `[8.5.12, 9.0.0)`. Support for v8 from its maintainers ends on December 31, 2026.
+It supports **MassTransit v8** only. v9 is commercially licensed and is not supported; the package limits the dependency to `[8.5.12, 9.0.0)`.
+
+## After December 31, 2026
+
+Support for v8 from its maintainers ends on that date.
+
+- The adapter stays, tested against the v8 version named in the repository's `Directory.Packages.props`.
+- Problems in MassTransit itself, including security vulnerabilities, will not be fixed upstream, and this library cannot fix them.
+- Applications on v9 cannot use the adapter.
+
+See [ADR 0018](../architecture/decisions/0018-masstransit-v8-after-end-of-support.md).
 
 ## Use
 

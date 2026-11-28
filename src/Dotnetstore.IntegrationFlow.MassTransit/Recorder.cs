@@ -1,5 +1,6 @@
 using Dotnetstore.IntegrationFlow.Messaging;
 using MassTransit;
+using MassTransit.Middleware;
 using MassTransit.Serialization;
 
 namespace Dotnetstore.IntegrationFlow.MassTransit;
@@ -18,7 +19,9 @@ internal sealed class Recorder(
 {
     // Delayed and scheduled redelivery report their own filter as a consumer that succeeded, when
     // all it did was arrange another delivery of a message the consumer threw on.
-    private const string RedeliveryFilter = "MassTransit.Middleware.RedeliveryRetryFilter<";
+    // Taken from the type, so that a rename in MassTransit breaks the build instead of going unnoticed.
+    private static readonly string RedeliveryFilter =
+        typeof(RedeliveryRetryFilter<,>).FullName!.Split('`')[0] + "<";
 
     public void Configure(string name, IReceiveEndpointConfigurator configurator) =>
         configurator.ConnectConsumerConfigurationObserver(this);
