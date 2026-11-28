@@ -36,7 +36,7 @@ Work on a branch and keep a pull request to one subject. CI must pass.
 2. Merge, then publish a GitHub release with a tag such as `v0.1.0`. The tag sets the version.
 3. The release workflow builds, tests, packs and pushes to NuGet.
 
-Before the first release, set up once:
+Publishing relies on this setup, which is in place for this repository and is needed again for a fork or a renamed workflow:
 
 - On nuget.org, add a [trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) policy for this repository, the workflow `release.yml` and the environment `nuget`.
 - In the repository, create the environment `nuget`, preferably with a required reviewer, and the variable `NUGET_USER` with your nuget.org profile name.
