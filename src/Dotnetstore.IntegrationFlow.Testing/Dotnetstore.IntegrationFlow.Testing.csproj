@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Event and eventual assertions for Dotnetstore.IntegrationFlow.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Dotnetstore.IntegrationFlow.Core/Dotnetstore.IntegrationFlow.Core.csproj" />
+    <ProjectReference Include="../Dotnetstore.IntegrationFlow.Engine/Dotnetstore.IntegrationFlow.Engine.csproj" />
+  </ItemGroup>
+</Project>

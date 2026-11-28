@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../samples/OrderWorkflow/OrderWorkflow.csproj" />
+    <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.PostgreSql/Dotnetstore.IntegrationFlow.PostgreSql.csproj" />
+    <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.RabbitMQ/Dotnetstore.IntegrationFlow.RabbitMQ.csproj" />
+    <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.Testing.Xunit/Dotnetstore.IntegrationFlow.Testing.Xunit.csproj" />
+  </ItemGroup>
+</Project>

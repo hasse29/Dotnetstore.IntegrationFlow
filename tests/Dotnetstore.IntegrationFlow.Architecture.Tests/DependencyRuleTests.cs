@@ -14,6 +14,8 @@ public class DependencyRuleTests
         ["Engine"] = (["Core"], ["Microsoft.Extensions.Logging.Abstractions"]),
         ["PostgreSql"] = (["Core"], ["Testcontainers.PostgreSql", "Npgsql", "Respawn"]),
         ["RabbitMQ"] = (["Core"], ["Testcontainers.RabbitMq", "RabbitMQ.Client"]),
+        ["Testing"] = (["Core", "Engine"], []),
+        ["Testing.Xunit"] = (["Testing"], ["xunit.v3.extensibility.core"]),
     };
 
     [Fact]
@@ -27,6 +29,8 @@ public class DependencyRuleTests
     [InlineData("Engine")]
     [InlineData("PostgreSql")]
     [InlineData("RabbitMQ")]
+    [InlineData("Testing")]
+    [InlineData("Testing.Xunit")]
     public void Source_project_has_only_allowed_references(string project)
     {
         var document = XDocument.Load(

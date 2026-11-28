@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>xUnit v3 fixtures for Dotnetstore.IntegrationFlow.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3.extensibility.core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Dotnetstore.IntegrationFlow.Testing/Dotnetstore.IntegrationFlow.Testing.csproj" />
+  </ItemGroup>
+</Project>
