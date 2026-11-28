@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>SQL Server provider for Dotnetstore.IntegrationFlow, based on Testcontainers and Respawn.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Testcontainers.MsSql" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="Respawn" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Dotnetstore.IntegrationFlow.Core/Dotnetstore.IntegrationFlow.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Dotnetstore.IntegrationFlow.SqlServer.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../../shared/ResourceReaperGuard.cs" Link="ResourceReaperGuard.cs" />
+  </ItemGroup>
+
+</Project>

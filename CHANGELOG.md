@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org). Below 1.0, a minor version may change the public API.
 
+## 0.4.0 (unreleased)
+
+- New package `Dotnetstore.IntegrationFlow.SqlServer`: a SQL Server container with data reset. It requires accepting Microsoft's license with `AcceptEula`.
+
 ## 0.3.0 (2026-11-28)
 
 - `MassTransitObserver` has `Attempts`, one entry per consumer run, and `OutboxDelivered`, what the Entity Framework outbox delivers.
