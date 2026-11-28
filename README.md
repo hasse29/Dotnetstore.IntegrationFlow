@@ -55,7 +55,7 @@ await observer.ShouldContain<OrderCreated>()
 | `SqlServer` | SQL Server container and data reset |
 | `RabbitMQ` | RabbitMQ container, publishing and message observation |
 | `MassTransit` | Observation of published, consumed and faulted messages (MassTransit v8) |
-| `Testing` | Event assertions and eventual assertions |
+| `Testing` | Event, eventual and consistency assertions |
 | `Testing.Xunit` | xUnit v3 fixture |
 
 Project names start with `Dotnetstore.IntegrationFlow.`.

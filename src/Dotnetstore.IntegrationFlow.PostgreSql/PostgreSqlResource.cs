@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Text;
 using Dotnetstore.IntegrationFlow.Containers;
 using Dotnetstore.IntegrationFlow.Providers;
 using Microsoft.Extensions.Logging;
@@ -17,6 +19,9 @@ public sealed partial class PostgreSqlResource : IIntegrationResource
 
     private PostgreSqlContainer? _container;
     private string? _connectionString;
+
+    // Remembered so that their pooled connections can be dropped with the server.
+    private readonly ConcurrentBag<string> _databases = [];
 
     internal PostgreSqlResource(ResourceContext context, PostgreSqlSettings settings)
     {
@@ -45,10 +50,13 @@ public sealed partial class PostgreSqlResource : IIntegrationResource
 
     ReadinessOptions IIntegrationResource.Readiness => _settings.Readiness;
 
-    /// <summary>Deletes the rows of every table in every user schema. The schema itself is kept.</summary>
+    /// <summary>
+    /// Deletes the rows of every table in every user schema, except Entity Framework's migration
+    /// history. The schema itself is kept.
+    /// </summary>
     /// <inheritdoc cref="ResetAsync(Action{PostgreSqlResetOptions}, CancellationToken)" />
     public Task ResetAsync(CancellationToken cancellationToken = default) =>
-        ResetCoreAsync(new PostgreSqlResetOptions(), cancellationToken);
+        ResetCoreAsync(database: null, new PostgreSqlResetOptions(), cancellationToken);
 
     /// <summary>Deletes rows as selected by <paramref name="configure"/>, in one transaction.</summary>
     /// <remarks>
@@ -66,8 +74,38 @@ public sealed partial class PostgreSqlResource : IIntegrationResource
 
         var options = new PostgreSqlResetOptions();
         configure(options);
-        return ResetCoreAsync(options, cancellationToken);
+        return ResetCoreAsync(database: null, options, cancellationToken);
     }
+
+    /// <summary>
+    /// Creates another, empty database on the same server, for example one per test.
+    /// </summary>
+    /// <remarks>It exists until the server is stopped.</remarks>
+    /// <exception cref="InvalidOperationException">The resource is not running.</exception>
+    public async Task<PostgreSqlDatabase> CreateDatabaseAsync(string name, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+
+        // The server would shorten a longer name, and the connection string would not match it.
+        if (Encoding.UTF8.GetByteCount(name) > 63)
+        {
+            throw new ArgumentException("A PostgreSQL database name can be at most 63 bytes.", nameof(name));
+        }
+
+        await using var connection = new NpgsqlConnection(ConnectionString);
+        await connection.OpenAsync(cancellationToken).ConfigureAwait(false);
+
+        using var quoting = new NpgsqlCommandBuilder();
+        await using var command = new NpgsqlCommand($"CREATE DATABASE {quoting.QuoteIdentifier(name)}", connection);
+        await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
+
+        _databases.Add(name);
+        LogDatabaseCreated(_logger, name, Name);
+        return new PostgreSqlDatabase(this, name);
+    }
+
+    internal string ConnectionStringFor(string database) =>
+        new NpgsqlConnectionStringBuilder(ConnectionString) { Database = database }.ConnectionString;
 
     async Task IIntegrationResource.StartAsync(CancellationToken cancellationToken)
     {
@@ -118,8 +156,15 @@ public sealed partial class PostgreSqlResource : IIntegrationResource
         if (_connectionString is not null)
         {
             // Drop pooled connections to a server that is about to disappear.
-            await using var connection = new NpgsqlConnection(_connectionString);
-            NpgsqlConnection.ClearPool(connection);
+            var databases = new NpgsqlConnectionStringBuilder(_connectionString);
+
+            foreach (var connectionString in _databases
+                .Select(database => new NpgsqlConnectionStringBuilder(databases.ConnectionString) { Database = database }.ConnectionString)
+                .Append(_connectionString))
+            {
+                await using var connection = new NpgsqlConnection(connectionString);
+                NpgsqlConnection.ClearPool(connection);
+            }
         }
 
         await _container.DisposeAsync().ConfigureAwait(false);
@@ -138,9 +183,12 @@ public sealed partial class PostgreSqlResource : IIntegrationResource
             : new Table(name[..separator], name[(separator + 1)..]);
     }
 
-    private async Task ResetCoreAsync(PostgreSqlResetOptions options, CancellationToken cancellationToken)
+    internal async Task ResetCoreAsync(
+        string? database,
+        PostgreSqlResetOptions options,
+        CancellationToken cancellationToken)
     {
-        var connectionString = ConnectionString;
+        var connectionString = database is null ? ConnectionString : ConnectionStringFor(database);
         cancellationToken.ThrowIfCancellationRequested();
 
         await using var connection = new NpgsqlConnection(connectionString);
@@ -172,9 +220,12 @@ public sealed partial class PostgreSqlResource : IIntegrationResource
         }
 
         await transaction.CommitAsync(cancellationToken).ConfigureAwait(false);
-        LogReset(_logger, Name);
+        LogReset(_logger, database ?? _settings.Database, Name);
     }
 
-    [LoggerMessage(1, LogLevel.Information, "Reset the data in PostgreSQL resource {Resource}")]
-    private static partial void LogReset(ILogger logger, string resource);
+    [LoggerMessage(1, LogLevel.Information, "Reset the data in database {Database} of PostgreSQL resource {Resource}")]
+    private static partial void LogReset(ILogger logger, string database, string resource);
+
+    [LoggerMessage(2, LogLevel.Information, "Created database {Database} in PostgreSQL resource {Resource}")]
+    private static partial void LogDatabaseCreated(ILogger logger, string database, string resource);
 }

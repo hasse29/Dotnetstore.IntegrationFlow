@@ -1,1 +1,7 @@
 #nullable enable
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerDatabase
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerDatabase.ConnectionString.get -> string!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerDatabase.Name.get -> string!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerDatabase.ResetAsync(System.Action<Dotnetstore.IntegrationFlow.SqlServer.SqlServerResetOptions!>! configure, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerDatabase.ResetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResource.CreateDatabaseAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Dotnetstore.IntegrationFlow.SqlServer.SqlServerDatabase!>!

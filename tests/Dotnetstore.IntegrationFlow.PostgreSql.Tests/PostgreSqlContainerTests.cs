@@ -128,6 +128,43 @@ public sealed class PostgreSqlContainerTests(PostgreSqlFixture fixture) : IClass
     }
 
     [Fact]
+    public async Task Reset_keeps_the_migration_history_unless_told_otherwise()
+    {
+        await ExecuteAsync("""CREATE TABLE "__EFMigrationsHistory" (id text); INSERT INTO "__EFMigrationsHistory" VALUES ('initial');""");
+        const string Count = "SELECT count(*) FROM \"__EFMigrationsHistory\"";
+
+        await Postgres.ResetAsync(Token);
+
+        Assert.Equal(1, await ScalarAsync<long>(Count));
+
+        await Postgres.ResetAsync(options => options.ExcludedTables.Remove("__EFMigrationsHistory"), Token);
+
+        Assert.Equal(0, await ScalarAsync<long>(Count));
+    }
+
+    [Fact]
+    public async Task Databases_can_be_created_side_by_side_and_reset_separately()
+    {
+        // Names that have to be quoted and keep their case, and several creations at once.
+        var databases = await Task.WhenAll(Enumerable.Range(1, 6)
+            .Select(number => Postgres.CreateDatabaseAsync($"Per test\"{number}-{Guid.NewGuid():N}", Token)));
+
+        foreach (var database in databases)
+        {
+            await ExecuteAsync("CREATE TABLE items (id int); INSERT INTO items VALUES (1);", database.ConnectionString);
+        }
+
+        await databases[0].ResetAsync(Token);
+
+        Assert.Equal(0, await ScalarAsync<long>("SELECT count(*) FROM items", databases[0].ConnectionString));
+        Assert.Equal(1, await ScalarAsync<long>("SELECT count(*) FROM items", databases[1].ConnectionString));
+        Assert.Equal(databases[1].Name, await ScalarAsync<string>("SELECT current_database()::text", databases[1].ConnectionString));
+        Assert.Equal((1, 1, 1, 1), await CountsAsync());
+        await Assert.ThrowsAsync<PostgresException>(() => Postgres.CreateDatabaseAsync(databases[0].Name, Token));
+        await Assert.ThrowsAsync<ArgumentException>(() => Postgres.CreateDatabaseAsync(new string('a', 64), Token));
+    }
+
+    [Fact]
     public async Task Reset_of_a_database_without_tables_fails()
     {
         await ExecuteAsync("DROP SCHEMA audit CASCADE; DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
@@ -141,17 +178,17 @@ public sealed class PostgreSqlContainerTests(PostgreSqlFixture fixture) : IClass
         await ScalarAsync<long>("SELECT count(*) FROM \"MigrationHistory\""),
         await ScalarAsync<long>("SELECT count(*) FROM audit.entries"));
 
-    private async Task ExecuteAsync(string sql)
+    private async Task ExecuteAsync(string sql, string? connectionString = null)
     {
-        await using var connection = new NpgsqlConnection(Postgres.ConnectionString);
+        await using var connection = new NpgsqlConnection(connectionString ?? Postgres.ConnectionString);
         await connection.OpenAsync(Token);
         await using var command = new NpgsqlCommand(sql, connection);
         await command.ExecuteNonQueryAsync(Token);
     }
 
-    private async Task<T> ScalarAsync<T>(string sql)
+    private async Task<T> ScalarAsync<T>(string sql, string? connectionString = null)
     {
-        await using var connection = new NpgsqlConnection(Postgres.ConnectionString);
+        await using var connection = new NpgsqlConnection(connectionString ?? Postgres.ConnectionString);
         await connection.OpenAsync(Token);
         await using var command = new NpgsqlCommand(sql, connection);
         return (T)(await command.ExecuteScalarAsync(Token))!;
