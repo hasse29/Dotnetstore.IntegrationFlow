@@ -1,11 +1,16 @@
+using System.Diagnostics.Metrics;
 using System.Runtime.CompilerServices;
 
 namespace Dotnetstore.IntegrationFlow.Messaging;
 
 /// <summary>An append-only message list that readers can follow. Compiled into each adapter.</summary>
+/// <param name="observation">What an entry means, as reported with the metric.</param>
 /// <param name="describeFailure">Turns the failure that ended the log into the exception readers get.</param>
-internal sealed class MessageLog(Func<Exception, Exception>? describeFailure = null) : IMessageLog
+internal sealed class MessageLog(string observation, Func<Exception, Exception>? describeFailure = null) : IMessageLog
 {
+    private static readonly Counter<long> Observed =
+        new Meter(IntegrationFlowDiagnostics.MeterName).CreateCounter<long>("integrationflow.messages.observed");
+
     private readonly Lock _gate = new();
     private readonly List<ObservedMessage> _messages = [];
     private TaskCompletionSource _changed = NewSignal();
@@ -23,7 +28,11 @@ internal sealed class MessageLog(Func<Exception, Exception>? describeFailure = n
         }
     }
 
-    public void Add(ObservedMessage message) => Change(() => _messages.Add(message));
+    public void Add(ObservedMessage message) => Change(() =>
+    {
+        _messages.Add(message);
+        Count(message);
+    });
 
     /// <summary>Ends the log. The first call decides whether it ended with a failure.</summary>
     public void Complete(Exception? failure = null) => Change(() =>
@@ -73,6 +82,19 @@ internal sealed class MessageLog(Func<Exception, Exception>? describeFailure = n
                 await changed!.WaitAsync(cancellationToken).ConfigureAwait(false);
             }
         }
+    }
+
+    // Types only: names of exchanges and queues are often unique to a test run.
+    private void Count(ObservedMessage message)
+    {
+        var tags = new System.Diagnostics.TagList { { "integrationflow.observation", observation } };
+
+        if ((message.Failure ?? message.PayloadError) is { } error)
+        {
+            tags.Add("error.type", error.GetType().FullName);
+        }
+
+        Observed.Add(1, tags);
     }
 
     private static TaskCompletionSource NewSignal() => new(TaskCreationOptions.RunContinuationsAsynchronously);

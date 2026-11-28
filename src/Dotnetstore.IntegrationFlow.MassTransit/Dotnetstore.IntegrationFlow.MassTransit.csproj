@@ -13,6 +13,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Dotnetstore.IntegrationFlow.MassTransit.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Include="../../shared/MessageLog.cs" Link="MessageLog.cs" />
   </ItemGroup>
 

@@ -1,5 +1,6 @@
 using Dotnetstore.IntegrationFlow.Messaging;
 using MassTransit;
+using MassTransit.Serialization;
 
 namespace Dotnetstore.IntegrationFlow.MassTransit;
 
@@ -7,9 +8,68 @@ namespace Dotnetstore.IntegrationFlow.MassTransit;
 /// The MassTransit observers behind <see cref="MassTransitObserver"/>. They run inside the
 /// application's pipeline, so they must not throw.
 /// </summary>
-internal sealed class Recorder(MessageLog published, MessageLog consumed, MessageLog faulted)
-    : IPublishObserver, IReceiveObserver
+internal sealed class Recorder(
+    MessageLog published,
+    MessageLog consumed,
+    MessageLog faulted,
+    MessageLog attempts,
+    MessageLog outboxDelivered)
+    : IPublishObserver, ISendObserver, IReceiveObserver, IConfigureReceiveEndpoint, IConsumerConfigurationObserver
 {
+    // Delayed and scheduled redelivery report their own filter as a consumer that succeeded, when
+    // all it did was arrange another delivery of a message the consumer threw on.
+    private const string RedeliveryFilter = "MassTransit.Middleware.RedeliveryRetryFilter<";
+
+    public void Configure(string name, IReceiveEndpointConfigurator configurator) =>
+        configurator.ConnectConsumerConfigurationObserver(this);
+
+    public void ConsumerConfigured<TConsumer>(IConsumerConfigurator<TConsumer> configurator)
+        where TConsumer : class
+    {
+    }
+
+    // A filter added here runs inside the retry filters of the bus, the endpoint and the consumer.
+    public void ConsumerMessageConfigured<TConsumer, TMessage>(
+        IConsumerMessageConfigurator<TConsumer, TMessage> configurator)
+        where TConsumer : class
+        where TMessage : class =>
+        configurator.UseFilter(new AttemptFilter<TConsumer, TMessage>(this));
+
+    public void Attempted<T>(ConsumeContext<T> context, string consumerName, Exception? failure)
+        where T : class => attempts.Add(Handled(context, consumerName, failure));
+
+    public Task PreSend<T>(SendContext<T> context)
+        where T : class => Task.CompletedTask;
+
+    // The Entity Framework outbox delivers what it stored, so the send carries bytes and no message.
+    public Task PostSend<T>(SendContext<T> context)
+        where T : class
+    {
+        if (context is SendContext<SerializedMessageBody> stored)
+        {
+            var body = Body(() => stored.Serializer.GetMessageBody(stored).GetBytes());
+            var (payload, error) = OutboxPayload.Read(body, stored.ContentType, stored.SupportedMessageTypes);
+
+            outboxDelivered.Add(new ObservedMessage
+            {
+                Source = Name(stored.DestinationAddress),
+                RoutingKey = stored.RoutingKey() ?? string.Empty,
+                Body = body,
+                ReceivedAt = TimeProvider.System.GetUtcNow(),
+                MessageId = stored.MessageId?.ToString(),
+                CorrelationId = stored.CorrelationId?.ToString(),
+                Headers = Headers(stored.Headers),
+                Payload = payload,
+                PayloadError = error,
+            });
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public Task SendFault<T>(SendContext<T> context, Exception exception)
+        where T : class => Task.CompletedTask;
+
     public Task PrePublish<T>(PublishContext<T> context)
         where T : class => Task.CompletedTask;
 
@@ -42,7 +102,11 @@ internal sealed class Recorder(MessageLog published, MessageLog consumed, Messag
     public Task PostConsume<T>(ConsumeContext<T> context, TimeSpan duration, string consumerType)
         where T : class
     {
-        consumed.Add(Handled(context, consumerType, failure: null));
+        if (!consumerType.StartsWith(RedeliveryFilter, StringComparison.Ordinal))
+        {
+            consumed.Add(Handled(context, consumerType, failure: null));
+        }
+
         return Task.CompletedTask;
     }
 

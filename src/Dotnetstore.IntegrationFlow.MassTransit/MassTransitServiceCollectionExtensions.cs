@@ -22,6 +22,8 @@ public static class MassTransitServiceCollectionExtensions
 
         services.AddSingleton<IPublishObserver>(observer.Recorder);
         services.AddSingleton<IReceiveObserver>(observer.Recorder);
+        services.AddSingleton<ISendObserver>(observer.Recorder);
+        services.AddSingleton<IConfigureReceiveEndpoint>(observer.Recorder);
         return services;
     }
 }
