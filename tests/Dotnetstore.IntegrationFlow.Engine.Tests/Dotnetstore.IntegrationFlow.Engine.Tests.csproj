@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.Engine/Dotnetstore.IntegrationFlow.Engine.csproj" />
+  </ItemGroup>
+
+</Project>

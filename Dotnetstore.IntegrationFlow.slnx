@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dotnetstore.IntegrationFlow.Core/Dotnetstore.IntegrationFlow.Core.csproj" />
+    <Project Path="src/Dotnetstore.IntegrationFlow.Engine/Dotnetstore.IntegrationFlow.Engine.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Dotnetstore.IntegrationFlow.Architecture.Tests/Dotnetstore.IntegrationFlow.Architecture.Tests.csproj" />
+    <Project Path="tests/Dotnetstore.IntegrationFlow.Core.Tests/Dotnetstore.IntegrationFlow.Core.Tests.csproj" />
+    <Project Path="tests/Dotnetstore.IntegrationFlow.Engine.Tests/Dotnetstore.IntegrationFlow.Engine.Tests.csproj" />
+  </Folder>
+</Solution>

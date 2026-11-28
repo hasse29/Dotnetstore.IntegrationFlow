@@ -1,0 +1,11 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Authors>hasse29</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/hasse29/Dotnetstore.IntegrationFlow</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/hasse29/Dotnetstore.IntegrationFlow</RepositoryUrl>
+  </PropertyGroup>
+</Project>
