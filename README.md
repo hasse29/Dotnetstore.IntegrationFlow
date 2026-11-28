@@ -4,11 +4,11 @@ Integration testing for distributed .NET applications. Test the entire flow, not
 
 Start real infrastructure, observe messages and wait for results, without sleeps.
 
-**Status: early development. Nothing is published to NuGet yet.**
+**Status: early development. Versions below 1.0 may change the public API.**
 
 ## Installation
 
-Until the first release, reference the projects under `src/`. The packages will be installed like this:
+The packages are on NuGet and require .NET 10:
 
 ```sh
 dotnet add package Dotnetstore.IntegrationFlow.Testing.Xunit

@@ -1,1 +1,137 @@
 #nullable enable
+Dotnetstore.IntegrationFlow.EnvironmentShutdownException
+Dotnetstore.IntegrationFlow.EnvironmentShutdownException.EnvironmentShutdownException(System.Collections.Generic.IReadOnlyList<Dotnetstore.IntegrationFlow.ResourceShutdownException!>! failures) -> void
+Dotnetstore.IntegrationFlow.EnvironmentShutdownException.Failures.get -> System.Collections.Generic.IReadOnlyList<Dotnetstore.IntegrationFlow.ResourceShutdownException!>!
+Dotnetstore.IntegrationFlow.EnvironmentStartupException
+Dotnetstore.IntegrationFlow.EnvironmentStartupException.CleanupErrors.get -> System.Collections.Generic.IReadOnlyList<Dotnetstore.IntegrationFlow.ResourceShutdownException!>!
+Dotnetstore.IntegrationFlow.EnvironmentStartupException.EnvironmentStartupException(string! message, System.Collections.Generic.IReadOnlyList<Dotnetstore.IntegrationFlow.ResourceStartupException!>! failures, System.Collections.Generic.IReadOnlyList<Dotnetstore.IntegrationFlow.ResourceShutdownException!>! cleanupErrors, bool timedOut) -> void
+Dotnetstore.IntegrationFlow.EnvironmentStartupException.Failures.get -> System.Collections.Generic.IReadOnlyList<Dotnetstore.IntegrationFlow.ResourceStartupException!>!
+Dotnetstore.IntegrationFlow.EnvironmentStartupException.TimedOut.get -> bool
+Dotnetstore.IntegrationFlow.EnvironmentState
+Dotnetstore.IntegrationFlow.EnvironmentState.Created = 0 -> Dotnetstore.IntegrationFlow.EnvironmentState
+Dotnetstore.IntegrationFlow.EnvironmentState.Failed = 5 -> Dotnetstore.IntegrationFlow.EnvironmentState
+Dotnetstore.IntegrationFlow.EnvironmentState.Running = 2 -> Dotnetstore.IntegrationFlow.EnvironmentState
+Dotnetstore.IntegrationFlow.EnvironmentState.Starting = 1 -> Dotnetstore.IntegrationFlow.EnvironmentState
+Dotnetstore.IntegrationFlow.EnvironmentState.Stopped = 4 -> Dotnetstore.IntegrationFlow.EnvironmentState
+Dotnetstore.IntegrationFlow.EnvironmentState.Stopping = 3 -> Dotnetstore.IntegrationFlow.EnvironmentState
+Dotnetstore.IntegrationFlow.IIntegrationEnvironment
+Dotnetstore.IntegrationFlow.IIntegrationEnvironment.GetResource<T>() -> T
+Dotnetstore.IntegrationFlow.IIntegrationEnvironment.GetResource<T>(string! name) -> T
+Dotnetstore.IntegrationFlow.IIntegrationEnvironment.Resources.get -> System.Collections.Generic.IReadOnlyCollection<Dotnetstore.IntegrationFlow.IResourceHandle!>!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironment.StartAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironment.State.get -> Dotnetstore.IntegrationFlow.EnvironmentState
+Dotnetstore.IntegrationFlow.IIntegrationEnvironment.StopAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironment.WaitUntilReadyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder
+Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder.AddResource(string! name, System.Func<Dotnetstore.IntegrationFlow.Providers.ResourceContext!, Dotnetstore.IntegrationFlow.Providers.IIntegrationResource!>! factory) -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder.BuildAndStartAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Dotnetstore.IntegrationFlow.IIntegrationEnvironment!>!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder.BuildAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Dotnetstore.IntegrationFlow.IIntegrationEnvironment!>!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder.WithLoggerFactory(Microsoft.Extensions.Logging.ILoggerFactory! loggerFactory) -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder.WithShutdownTimeout(System.TimeSpan timeout) -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder.WithStartupParallelism(int maxDegree) -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder.WithTimeProvider(System.TimeProvider! timeProvider) -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!
+Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder.WithTimeout(System.TimeSpan timeout) -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!
+Dotnetstore.IntegrationFlow.IResourceHandle
+Dotnetstore.IntegrationFlow.IResourceHandle.Name.get -> string!
+Dotnetstore.IntegrationFlow.IResourceHandle.State.get -> Dotnetstore.IntegrationFlow.ResourceState
+Dotnetstore.IntegrationFlow.IntegrationFlowDiagnostics
+Dotnetstore.IntegrationFlow.IntegrationFlowException
+Dotnetstore.IntegrationFlow.IntegrationFlowException.IntegrationFlowException() -> void
+Dotnetstore.IntegrationFlow.IntegrationFlowException.IntegrationFlowException(string! message) -> void
+Dotnetstore.IntegrationFlow.IntegrationFlowException.IntegrationFlowException(string! message, System.Exception? innerException) -> void
+Dotnetstore.IntegrationFlow.Messaging.IMessageLog
+Dotnetstore.IntegrationFlow.Messaging.IMessageLog.Messages.get -> System.Collections.Generic.IReadOnlyList<Dotnetstore.IntegrationFlow.Messaging.ObservedMessage!>!
+Dotnetstore.IntegrationFlow.Messaging.IMessageLog.ReadAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Dotnetstore.IntegrationFlow.Messaging.ObservedMessage!>!
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.<Clone>$() -> Dotnetstore.IntegrationFlow.Messaging.ObservedMessage!
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Body.get -> System.ReadOnlyMemory<byte>
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Body.init -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.CausationId.get -> string?
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.CausationId.init -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.CorrelationId.get -> string?
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.CorrelationId.init -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Equals(Dotnetstore.IntegrationFlow.Messaging.ObservedMessage? other) -> bool
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Headers.get -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Headers.init -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.MessageId.get -> string?
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.MessageId.init -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.ObservedMessage() -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Payload.get -> object?
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Payload.init -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.PayloadError.get -> System.Exception?
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.PayloadError.init -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.ReceivedAt.get -> System.DateTimeOffset
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.ReceivedAt.init -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.RoutingKey.get -> string!
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.RoutingKey.init -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Source.get -> string!
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Source.init -> void
+Dotnetstore.IntegrationFlow.Providers.IIntegrationResource
+Dotnetstore.IntegrationFlow.Providers.IIntegrationResource.CheckReadinessAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<Dotnetstore.IntegrationFlow.Providers.ReadinessResult!>!
+Dotnetstore.IntegrationFlow.Providers.IIntegrationResource.Dependencies.get -> System.Collections.Generic.IReadOnlyCollection<string!>!
+Dotnetstore.IntegrationFlow.Providers.IIntegrationResource.Readiness.get -> Dotnetstore.IntegrationFlow.Providers.ReadinessOptions!
+Dotnetstore.IntegrationFlow.Providers.IIntegrationResource.StartAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.Providers.IIntegrationResource.StopAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.Providers.ReadinessOptions
+Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.<Clone>$() -> Dotnetstore.IntegrationFlow.Providers.ReadinessOptions!
+Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.Equals(Dotnetstore.IntegrationFlow.Providers.ReadinessOptions? other) -> bool
+Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.Interval.get -> System.TimeSpan
+Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.ReadinessOptions(System.TimeSpan interval, System.TimeSpan timeout) -> void
+Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.Timeout.get -> System.TimeSpan
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult.<Clone>$() -> Dotnetstore.IntegrationFlow.Providers.ReadinessResult!
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult.Deconstruct(out bool IsReady, out string? Description, out System.Exception? Error) -> void
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult.Description.get -> string?
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult.Description.init -> void
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult.Equals(Dotnetstore.IntegrationFlow.Providers.ReadinessResult? other) -> bool
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult.Error.get -> System.Exception?
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult.Error.init -> void
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult.IsReady.get -> bool
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult.IsReady.init -> void
+Dotnetstore.IntegrationFlow.Providers.ReadinessResult.ReadinessResult(bool IsReady, string? Description = null, System.Exception? Error = null) -> void
+Dotnetstore.IntegrationFlow.Providers.ResourceContext
+Dotnetstore.IntegrationFlow.Providers.ResourceContext.ResourceContext() -> void
+Dotnetstore.IntegrationFlow.ReadinessTimeoutException
+Dotnetstore.IntegrationFlow.ReadinessTimeoutException.LastResult.get -> Dotnetstore.IntegrationFlow.Providers.ReadinessResult?
+Dotnetstore.IntegrationFlow.ReadinessTimeoutException.ReadinessTimeoutException(string! resourceName, System.TimeSpan timeout, Dotnetstore.IntegrationFlow.Providers.ReadinessResult? lastResult) -> void
+Dotnetstore.IntegrationFlow.ReadinessTimeoutException.Timeout.get -> System.TimeSpan
+Dotnetstore.IntegrationFlow.ResourceGraphException
+Dotnetstore.IntegrationFlow.ResourceGraphException.ResourceGraphException(string! message) -> void
+Dotnetstore.IntegrationFlow.ResourceShutdownException
+Dotnetstore.IntegrationFlow.ResourceShutdownException.ResourceName.get -> string!
+Dotnetstore.IntegrationFlow.ResourceShutdownException.ResourceShutdownException(string! resourceName, System.Exception! innerException) -> void
+Dotnetstore.IntegrationFlow.ResourceStartupException
+Dotnetstore.IntegrationFlow.ResourceStartupException.ResourceName.get -> string!
+Dotnetstore.IntegrationFlow.ResourceStartupException.ResourceStartupException(string! resourceName, string! message, System.Exception? innerException = null) -> void
+Dotnetstore.IntegrationFlow.ResourceState
+Dotnetstore.IntegrationFlow.ResourceState.Created = 0 -> Dotnetstore.IntegrationFlow.ResourceState
+Dotnetstore.IntegrationFlow.ResourceState.Failed = 5 -> Dotnetstore.IntegrationFlow.ResourceState
+Dotnetstore.IntegrationFlow.ResourceState.Running = 2 -> Dotnetstore.IntegrationFlow.ResourceState
+Dotnetstore.IntegrationFlow.ResourceState.Starting = 1 -> Dotnetstore.IntegrationFlow.ResourceState
+Dotnetstore.IntegrationFlow.ResourceState.Stopped = 4 -> Dotnetstore.IntegrationFlow.ResourceState
+Dotnetstore.IntegrationFlow.ResourceState.Stopping = 3 -> Dotnetstore.IntegrationFlow.ResourceState
+abstract Dotnetstore.IntegrationFlow.Providers.ResourceContext.GetDependency<T>(string! name) -> T
+abstract Dotnetstore.IntegrationFlow.Providers.ResourceContext.LoggerFactory.get -> Microsoft.Extensions.Logging.ILoggerFactory!
+abstract Dotnetstore.IntegrationFlow.Providers.ResourceContext.Name.get -> string!
+abstract Dotnetstore.IntegrationFlow.Providers.ResourceContext.State.get -> Dotnetstore.IntegrationFlow.ResourceState
+abstract Dotnetstore.IntegrationFlow.Providers.ResourceContext.TimeProvider.get -> System.TimeProvider!
+const Dotnetstore.IntegrationFlow.IntegrationFlowDiagnostics.ActivitySourceName = "Dotnetstore.IntegrationFlow" -> string!
+const Dotnetstore.IntegrationFlow.IntegrationFlowDiagnostics.MeterName = "Dotnetstore.IntegrationFlow" -> string!
+override Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Equals(object? obj) -> bool
+override Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.GetHashCode() -> int
+override Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.ToString() -> string!
+override Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.Equals(object? obj) -> bool
+override Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.GetHashCode() -> int
+override Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.ToString() -> string!
+override Dotnetstore.IntegrationFlow.Providers.ReadinessResult.Equals(object? obj) -> bool
+override Dotnetstore.IntegrationFlow.Providers.ReadinessResult.GetHashCode() -> int
+override Dotnetstore.IntegrationFlow.Providers.ReadinessResult.ToString() -> string!
+static Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.operator !=(Dotnetstore.IntegrationFlow.Messaging.ObservedMessage? left, Dotnetstore.IntegrationFlow.Messaging.ObservedMessage? right) -> bool
+static Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.operator ==(Dotnetstore.IntegrationFlow.Messaging.ObservedMessage? left, Dotnetstore.IntegrationFlow.Messaging.ObservedMessage? right) -> bool
+static Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.Default.get -> Dotnetstore.IntegrationFlow.Providers.ReadinessOptions!
+static Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.operator !=(Dotnetstore.IntegrationFlow.Providers.ReadinessOptions? left, Dotnetstore.IntegrationFlow.Providers.ReadinessOptions? right) -> bool
+static Dotnetstore.IntegrationFlow.Providers.ReadinessOptions.operator ==(Dotnetstore.IntegrationFlow.Providers.ReadinessOptions? left, Dotnetstore.IntegrationFlow.Providers.ReadinessOptions? right) -> bool
+static Dotnetstore.IntegrationFlow.Providers.ReadinessResult.NotReady(string! description, System.Exception? error = null) -> Dotnetstore.IntegrationFlow.Providers.ReadinessResult!
+static Dotnetstore.IntegrationFlow.Providers.ReadinessResult.Ready.get -> Dotnetstore.IntegrationFlow.Providers.ReadinessResult!
+static Dotnetstore.IntegrationFlow.Providers.ReadinessResult.operator !=(Dotnetstore.IntegrationFlow.Providers.ReadinessResult? left, Dotnetstore.IntegrationFlow.Providers.ReadinessResult? right) -> bool
+static Dotnetstore.IntegrationFlow.Providers.ReadinessResult.operator ==(Dotnetstore.IntegrationFlow.Providers.ReadinessResult? left, Dotnetstore.IntegrationFlow.Providers.ReadinessResult? right) -> bool

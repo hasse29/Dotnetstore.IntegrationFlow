@@ -1,6 +1,6 @@
 # IntegrationFlow implementation plan
 
-**Status:** Approved 2026-11-28. M0–M6 are implemented; nothing is published yet. Decisions are recorded in [decisions/](decisions/).
+**Status:** Approved 2026-11-28. M0–M6 are implemented. Decisions are recorded in [decisions/](decisions/).
 **Date:** 2026-11-28
 
 ## 0. Repository inspection (before M0)

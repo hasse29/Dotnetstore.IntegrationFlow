@@ -1,1 +1,9 @@
 #nullable enable
+Dotnetstore.IntegrationFlow.Testing.Xunit.IntegrationEnvironmentFixture
+Dotnetstore.IntegrationFlow.Testing.Xunit.IntegrationEnvironmentFixture.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Dotnetstore.IntegrationFlow.Testing.Xunit.IntegrationEnvironmentFixture.Environment.get -> Dotnetstore.IntegrationFlow.IIntegrationEnvironment!
+Dotnetstore.IntegrationFlow.Testing.Xunit.IntegrationEnvironmentFixture.InitializeAsync() -> System.Threading.Tasks.ValueTask
+Dotnetstore.IntegrationFlow.Testing.Xunit.IntegrationEnvironmentFixture.IntegrationEnvironmentFixture() -> void
+abstract Dotnetstore.IntegrationFlow.Testing.Xunit.IntegrationEnvironmentFixture.Configure(Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder! builder) -> void
+virtual Dotnetstore.IntegrationFlow.Testing.Xunit.IntegrationEnvironmentFixture.OnStartedAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+virtual Dotnetstore.IntegrationFlow.Testing.Xunit.IntegrationEnvironmentFixture.OnStoppingAsync() -> System.Threading.Tasks.ValueTask

@@ -1,1 +1,3 @@
 #nullable enable
+Dotnetstore.IntegrationFlow.IntegrationEnvironment
+static Dotnetstore.IntegrationFlow.IntegrationEnvironment.CreateBuilder() -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!
