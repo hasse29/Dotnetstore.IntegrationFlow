@@ -14,4 +14,8 @@
     <ProjectReference Include="../Dotnetstore.IntegrationFlow.Core/Dotnetstore.IntegrationFlow.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="../../shared/ResourceReaperGuard.cs" Link="ResourceReaperGuard.cs" />
+  </ItemGroup>
+
 </Project>

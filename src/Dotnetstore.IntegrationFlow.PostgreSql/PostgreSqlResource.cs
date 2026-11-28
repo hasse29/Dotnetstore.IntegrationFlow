@@ -1,3 +1,4 @@
+using Dotnetstore.IntegrationFlow.Containers;
 using Dotnetstore.IntegrationFlow.Providers;
 using Microsoft.Extensions.Logging;
 using Npgsql;
@@ -78,6 +79,7 @@ public sealed partial class PostgreSqlResource : IIntegrationResource
             .WithLogger(_logger)
             .Build();
 
+        await ResourceReaperGuard.EnsureStartedAsync(_logger, cancellationToken).ConfigureAwait(false);
         await _container.StartAsync(cancellationToken).ConfigureAwait(false);
 
         // Not _container.GetConnectionString(): it does not quote values, so a password containing

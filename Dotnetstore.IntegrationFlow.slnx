@@ -3,11 +3,13 @@
     <Project Path="src/Dotnetstore.IntegrationFlow.Core/Dotnetstore.IntegrationFlow.Core.csproj" />
     <Project Path="src/Dotnetstore.IntegrationFlow.Engine/Dotnetstore.IntegrationFlow.Engine.csproj" />
     <Project Path="src/Dotnetstore.IntegrationFlow.PostgreSql/Dotnetstore.IntegrationFlow.PostgreSql.csproj" />
+    <Project Path="src/Dotnetstore.IntegrationFlow.RabbitMQ/Dotnetstore.IntegrationFlow.RabbitMQ.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Dotnetstore.IntegrationFlow.Architecture.Tests/Dotnetstore.IntegrationFlow.Architecture.Tests.csproj" />
     <Project Path="tests/Dotnetstore.IntegrationFlow.Core.Tests/Dotnetstore.IntegrationFlow.Core.Tests.csproj" />
     <Project Path="tests/Dotnetstore.IntegrationFlow.Engine.Tests/Dotnetstore.IntegrationFlow.Engine.Tests.csproj" />
     <Project Path="tests/Dotnetstore.IntegrationFlow.PostgreSql.Tests/Dotnetstore.IntegrationFlow.PostgreSql.Tests.csproj" />
+    <Project Path="tests/Dotnetstore.IntegrationFlow.RabbitMQ.Tests/Dotnetstore.IntegrationFlow.RabbitMQ.Tests.csproj" />
   </Folder>
 </Solution>
