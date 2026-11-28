@@ -59,7 +59,7 @@ await sqlServer.ResetAsync(cancellationToken);
 
 await sqlServer.ResetAsync(options =>
 {
-    options.ExcludedTables.Add("__EFMigrationsHistory");
+    options.ExcludedTables.Add("Countries");
     options.ExcludedSchemas.Add("reference");
     options.RestartIdentities = true;
 }, cancellationToken);
@@ -67,7 +67,8 @@ await sqlServer.ResetAsync(options =>
 
 Reset deletes rows with [Respawn](https://github.com/jbogard/Respawn) in one transaction. Tables and schemas are kept.
 
-- **Nothing is excluded by default.** If you use a migration tool, exclude its history table, or the next migration run will try to apply everything again.
+- **Entity Framework's `__EFMigrationsHistory` is kept** (since 0.5.0), so that migrations can still be applied. To delete it too, call `options.ExcludedTables.Remove("__EFMigrationsHistory")`.
+- **Everything else is deleted**, including seed data. If you use another migration tool, or a custom history table name, exclude that table. Libraries that store their state in the database, such as Wolverine, may need their schema excluded.
 - `ExcludedTables` takes `table` (any schema) or `schema.table`. Names that contain a dot are not supported.
 - `IncludedSchemas` limits the reset to those schemas.
 - Identity columns continue where they were unless `RestartIdentities` is set. Sequences are never restarted.
@@ -75,9 +76,22 @@ Reset deletes rows with [Respawn](https://github.com/jbogard/Respawn) in one tra
 - A reset with no matching table throws `InvalidOperationException`, which usually means migrations have not run.
 - The table list is read on every reset, so later schema changes are picked up.
 
+## More databases
+
+To give each test a database of its own on the same server:
+
+```csharp
+var database = await sqlServer.CreateDatabaseAsync($"test_{Guid.NewGuid():N}", cancellationToken);
+
+// Start your application with database.ConnectionString, then if needed:
+await database.ResetAsync(cancellationToken);
+```
+
+The database is empty and exists until the server is stopped. Creating a name that exists fails.
+
 ## Transactions and parallel tests
 
-- Reset affects everyone using the database. Tests that share a database and reset it must not run in parallel. With xUnit, put them in one collection.
+- Reset affects everyone using the database. Tests that share a database and reset it must not run in parallel; tests with their own databases can. With xUnit, put them in one collection.
 - Do not reset while the application under test is still writing.
 - Reset is not a transaction rollback. Changes outside table rows, such as new tables or altered settings, remain.
 

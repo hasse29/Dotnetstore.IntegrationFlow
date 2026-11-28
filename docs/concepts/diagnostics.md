@@ -38,7 +38,7 @@ using var metrics = Sdk.CreateMeterProviderBuilder()
 | `environment.start`, `environment.stop` | |
 | `resource.start` | Includes readiness; child of `environment.start` |
 | `resource.readiness`, `resource.stop` | |
-| `assertion` | Event, order and eventual assertions |
+| `assertion` | Event, order, eventual and consistency assertions |
 
 Resource activities carry `integrationflow.resource.name`. Failures set the error status and, for resources, `error.type`.
 

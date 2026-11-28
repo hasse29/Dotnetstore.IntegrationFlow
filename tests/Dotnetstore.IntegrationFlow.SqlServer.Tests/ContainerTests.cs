@@ -162,6 +162,48 @@ public sealed class SqlServerTests(SqlServerFixture fixture) : IClassFixture<Sql
     }
 
     [Fact]
+    public async Task Reset_keeps_the_migration_history_unless_told_otherwise()
+    {
+        await ExecuteAsync(
+            """
+            DROP TABLE IF EXISTS dbo.__EFMigrationsHistory;
+            CREATE TABLE dbo.__EFMigrationsHistory (MigrationId nvarchar(150) PRIMARY KEY);
+            INSERT dbo.__EFMigrationsHistory VALUES (N'initial');
+            """);
+
+        await Server.ResetAsync(Token);
+
+        Assert.Equal(1, await CountAsync("dbo.__EFMigrationsHistory"));
+        Assert.Equal(0, await CountAsync("dbo.Orders"));
+
+        await Server.ResetAsync(options => options.ExcludedTables.Remove("__EFMigrationsHistory"), Token);
+
+        Assert.Equal(0, await CountAsync("dbo.__EFMigrationsHistory"));
+        await ExecuteAsync("DROP TABLE dbo.__EFMigrationsHistory");
+    }
+
+    [Fact]
+    public async Task Databases_can_be_created_side_by_side_and_reset_separately()
+    {
+        // Names that have to be quoted, and several creations at once.
+        var databases = await Task.WhenAll(Enumerable.Range(1, 6)
+            .Select(number => Server.CreateDatabaseAsync($"per test]{number}-{Guid.NewGuid():N}", Token)));
+
+        foreach (var database in databases)
+        {
+            await ExecuteAsync("CREATE TABLE dbo.Items (Id int PRIMARY KEY); INSERT dbo.Items VALUES (1);", database.ConnectionString);
+        }
+
+        await databases[0].ResetAsync(Token);
+
+        Assert.Equal(0, await ScalarAsync("SELECT COUNT(*) FROM dbo.Items", databases[0].ConnectionString));
+        Assert.Equal(1, await ScalarAsync("SELECT COUNT(*) FROM dbo.Items", databases[1].ConnectionString));
+        Assert.Equal(databases[1].Name, await ScalarAsync("SELECT DB_NAME()", databases[1].ConnectionString));
+        Assert.Equal(1, await CountAsync("dbo.Orders"));
+        await Assert.ThrowsAsync<SqlException>(() => Server.CreateDatabaseAsync(databases[0].Name, Token));
+    }
+
+    [Fact]
     public async Task A_cancelled_reset_changes_nothing()
     {
         using var cancelled = new CancellationTokenSource();
@@ -174,11 +216,11 @@ public sealed class SqlServerTests(SqlServerFixture fixture) : IClassFixture<Sql
 
     private async Task<int> CountAsync(string table) => (int)(await ScalarAsync($"SELECT COUNT(*) FROM {table}"))!;
 
-    private async Task ExecuteAsync(string sql) => await ScalarAsync(sql);
+    private async Task ExecuteAsync(string sql, string? connectionString = null) => await ScalarAsync(sql, connectionString);
 
-    private async Task<object?> ScalarAsync(string sql)
+    private async Task<object?> ScalarAsync(string sql, string? connectionString = null)
     {
-        await using var connection = new SqlConnection(Server.ConnectionString);
+        await using var connection = new SqlConnection(connectionString ?? Server.ConnectionString);
         await connection.OpenAsync(Token);
         await using var command = new SqlCommand(sql, connection);
         return await command.ExecuteScalarAsync(Token);

@@ -34,7 +34,8 @@ public class SqlServerConfigurationTests
         var server = environment.GetResource<SqlServerResource>();
 
         Assert.Equal("sqlserver", server.Name);
-        Assert.Throws<InvalidOperationException>(() => server.ConnectionString);
+        var error = Assert.Throws<InvalidOperationException>(() => server.ConnectionString);
+        Assert.StartsWith("SQL Server resource 'sqlserver'", error.Message, StringComparison.Ordinal);
         await Assert.ThrowsAsync<InvalidOperationException>(() => server.ResetAsync(Token));
     }
 }

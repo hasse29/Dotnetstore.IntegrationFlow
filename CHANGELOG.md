@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org). Below 1.0, a minor version may change the public API.
 
+## 0.5.0 (unreleased)
+
+- **Changed:** reset now keeps the rows of Entity Framework's `__EFMigrationsHistory`, in PostgreSQL and SQL Server. Before, a default reset deleted them and the next migration failed. Remove the name from `ExcludedTables` to get the old behavior.
+- `CreateDatabaseAsync` on both database resources creates more databases on the same server, each with its own `ResetAsync`.
+- `Consistently.That(...).For(...)` checks that state stays unchanged for a period.
+- Fixed: the SQL Server provider called itself PostgreSQL in its documentation comment, in one error message and in one log message.
+
 ## 0.4.0 (2026-11-28)
 
 - New package `Dotnetstore.IntegrationFlow.SqlServer`: a SQL Server container with data reset. It requires accepting Microsoft's license with `AcceptEula`.

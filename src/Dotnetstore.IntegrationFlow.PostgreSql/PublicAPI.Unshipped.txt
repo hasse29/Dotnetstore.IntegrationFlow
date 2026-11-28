@@ -1,1 +1,7 @@
 #nullable enable
+Dotnetstore.IntegrationFlow.PostgreSql.PostgreSqlDatabase
+Dotnetstore.IntegrationFlow.PostgreSql.PostgreSqlDatabase.ConnectionString.get -> string!
+Dotnetstore.IntegrationFlow.PostgreSql.PostgreSqlDatabase.Name.get -> string!
+Dotnetstore.IntegrationFlow.PostgreSql.PostgreSqlDatabase.ResetAsync(System.Action<Dotnetstore.IntegrationFlow.PostgreSql.PostgreSqlResetOptions!>! configure, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.PostgreSql.PostgreSqlDatabase.ResetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.PostgreSql.PostgreSqlResource.CreateDatabaseAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Dotnetstore.IntegrationFlow.PostgreSql.PostgreSqlDatabase!>!

@@ -114,6 +114,20 @@ Assertions run against anything an observer records.
 
 `Eventually.That(check)` repeats `check` until it returns `true`. An exception counts as "not yet", and the last one is reported on timeout. The check must not change anything.
 
+## Checking that nothing changes
+
+`Consistently.That(check)` is for the opposite: something that must **not** happen, such as rows that a refused request leaves in place.
+
+```csharp
+await Consistently
+    .That(async token => await CountOrdersAsync(token) == 3)
+    .DescribedAs("the orders to remain")
+    .For(TimeSpan.FromSeconds(2))
+    .VerifyAsync(cancellationToken);
+```
+
+It checks at once, then every 100 ms, and once more when the period has passed. It fails on the first check that returns `false` or throws. `For` is required and the whole period is always used. It cannot see what happens between checks or afterwards.
+
 ## Sharing an environment
 
 Containers take seconds to start. Choose how widely to share them:
