@@ -2,48 +2,65 @@
 
 Integration testing for distributed .NET applications. Test the entire flow, not just the individual components.
 
-**Status: early development. Nothing is published to NuGet.**
+Start real infrastructure, observe messages and wait for results, without sleeps.
 
-| Part | State |
-|---|---|
-| Core contracts | Implemented |
-| Engine: dependency graph, parallel startup, readiness, cleanup | Implemented |
-| PostgreSQL provider with data reset | Implemented |
-| RabbitMQ provider: publishing and message observation | Implemented |
-| Event assertions and xUnit adapter | Not started |
+**Status: early development. Nothing is published to NuGet yet.**
 
-## What works today
-
-You can orchestrate your own resources by implementing `IIntegrationResource`:
+## Example
 
 ```csharp
 await using var environment = await IntegrationEnvironment
     .CreateBuilder()
-    .WithTimeout(TimeSpan.FromMinutes(2))
-    .AddResource("database", context => new MyDatabaseResource(context))
-    .AddResource("api", context => new MyApiResource(context)) // Dependencies: ["database"]
+    .WithPostgreSql()
+    .WithRabbitMq(options => options.Map<OrderCreated>("orders", "order.created"))
     .BuildAndStartAsync(cancellationToken);
 
-var database = environment.GetResource<MyDatabaseResource>();
+// ...start your application with the two connection strings...
+
+var rabbit = environment.GetResource<RabbitMqResource>();
+await using var observer = await rabbit.Messages.ObserveAsync(o => o.Bind<OrderCreated>(), cancellationToken);
+
+await client.PostAsJsonAsync("/orders", new NewOrder("keyboard", 1), cancellationToken);
+
+await observer.ShouldContain<OrderCreated>()
+    .Within(TimeSpan.FromSeconds(10))
+    .VerifyAsync(cancellationToken);
 ```
 
-`MyDatabaseResource` and `MyApiResource` are your own classes. See [Writing a resource](docs/providers/writing-a-resource.md).
+[Your first integration test](docs/getting-started/first-test.md) has the complete, runnable version with an xUnit fixture.
+
+## What is included
+
+| Project | Provides |
+|---|---|
+| `Core` | Contracts for environments, resources and messages |
+| `Engine` | Dependency graph, parallel startup, readiness, cleanup |
+| `PostgreSql` | PostgreSQL container and data reset |
+| `RabbitMQ` | RabbitMQ container, publishing and message observation |
+| `Testing` | Event assertions and eventual assertions |
+| `Testing.Xunit` | xUnit v3 fixture |
+
+Project names start with `Dotnetstore.IntegrationFlow.`. Not included yet: MassTransit, SQL Server, tracing and metrics.
 
 ## Build and test
 
-Requires the .NET 10 SDK. The container tests also need Docker; skip them with `dotnet test --filter-not-trait "Category=Docker" --ignore-exit-code 8`.
+Requires the .NET 10 SDK. The container tests also need Docker with Linux containers.
 
 ```sh
 dotnet build
 dotnet test
 ```
 
+Without Docker: `dotnet test --filter-not-trait "Category=Docker" --ignore-exit-code 8`.
+
 ## Documentation
 
-- [PostgreSQL provider](docs/providers/postgresql.md)
-- [RabbitMQ provider](docs/providers/rabbitmq.md)
-- [Implementation plan](docs/architecture/implementation-plan.md)
-- [Architecture decisions](docs/architecture/decisions/)
+- [Your first integration test](docs/getting-started/first-test.md)
+- [PostgreSQL](docs/providers/postgresql.md)
+- [RabbitMQ](docs/providers/rabbitmq.md)
+- [Writing a resource](docs/providers/writing-a-resource.md)
+- [Sample application](samples/OrderWorkflow)
+- [Implementation plan](docs/architecture/implementation-plan.md) and [decisions](docs/architecture/decisions/)
 
 ## License
 

@@ -50,7 +50,7 @@ await foreach (var message in observer.ReadAllAsync(timeout.Token))
 }
 ```
 
-Fluent event assertions that replace this loop are planned for the testing package and do not exist yet.
+The testing package replaces this loop with [event assertions](../getting-started/first-test.md#event-assertions).
 
 - **A message published before the observer exists is never seen.**
 - Each observer has its own queue. It takes nothing from application queues, and several observers each see everything.
