@@ -1,11 +1,1 @@
 #nullable enable
-Dotnetstore.IntegrationFlow.Testing.Consistently
-Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion
-Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.DescribedAs(string! description) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!
-Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.For(System.TimeSpan duration) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!
-Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.PollingEvery(System.TimeSpan interval) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!
-Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.VerifyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
-Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.WithTimeProvider(System.TimeProvider! timeProvider) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!
-Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertionException
-Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertionException.ConsistentlyAssertionException(string! message, System.Exception? innerException = null) -> void
-static Dotnetstore.IntegrationFlow.Testing.Consistently.That(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<bool>!>! condition) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!

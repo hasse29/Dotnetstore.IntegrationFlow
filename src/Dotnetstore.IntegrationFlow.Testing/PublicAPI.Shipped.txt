@@ -31,3 +31,13 @@ static Dotnetstore.IntegrationFlow.Testing.MessageLogAssertions.ShouldContain<T>
 static Dotnetstore.IntegrationFlow.Testing.MessageLogAssertions.ShouldContainInOrder(this Dotnetstore.IntegrationFlow.Messaging.IMessageLog! log) -> Dotnetstore.IntegrationFlow.Testing.OrderedEventAssertion!
 static Dotnetstore.IntegrationFlow.Testing.MessageLogAssertions.ShouldNotContain<T>(this Dotnetstore.IntegrationFlow.Messaging.IMessageLog! log) -> Dotnetstore.IntegrationFlow.Testing.EventAssertion<T>!
 static Dotnetstore.IntegrationFlow.Testing.MessageLogAssertions.WaitForAsync<T>(this Dotnetstore.IntegrationFlow.Messaging.IMessageLog! log, System.Func<T, bool>? condition = null, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<T>!
+Dotnetstore.IntegrationFlow.Testing.Consistently
+Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion
+Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.DescribedAs(string! description) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!
+Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.For(System.TimeSpan duration) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!
+Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.PollingEvery(System.TimeSpan interval) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!
+Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.VerifyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.WithTimeProvider(System.TimeProvider! timeProvider) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!
+Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertionException
+Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertionException.ConsistentlyAssertionException(string! message, System.Exception? innerException = null) -> void
+static Dotnetstore.IntegrationFlow.Testing.Consistently.That(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<bool>!>! condition) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!
