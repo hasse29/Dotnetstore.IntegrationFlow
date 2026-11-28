@@ -18,6 +18,8 @@ dotnet add package Dotnetstore.IntegrationFlow.RabbitMQ
 
 The first one brings the engine and the assertions with it. Without it, add `Dotnetstore.IntegrationFlow.Engine`.
 
+For SQL Server, add `Dotnetstore.IntegrationFlow.SqlServer` (see [SQL Server](docs/providers/sqlserver.md)).
+
 To observe a MassTransit v8 application, also add `Dotnetstore.IntegrationFlow.MassTransit` (see [MassTransit](docs/providers/masstransit.md)).
 
 ## Example
@@ -50,12 +52,13 @@ await observer.ShouldContain<OrderCreated>()
 | `Core` | Contracts for environments, resources and messages |
 | `Engine` | Dependency graph, parallel startup, readiness, cleanup |
 | `PostgreSql` | PostgreSQL container and data reset |
+| `SqlServer` | SQL Server container and data reset |
 | `RabbitMQ` | RabbitMQ container, publishing and message observation |
 | `MassTransit` | Observation of published, consumed and faulted messages (MassTransit v8) |
 | `Testing` | Event assertions and eventual assertions |
 | `Testing.Xunit` | xUnit v3 fixture |
 
-Project names start with `Dotnetstore.IntegrationFlow.`. Not included yet: SQL Server.
+Project names start with `Dotnetstore.IntegrationFlow.`.
 
 ## Build and test
 
@@ -72,6 +75,7 @@ Without Docker: `dotnet test --filter-not-trait "Category=Docker" --ignore-exit-
 
 - [Your first integration test](docs/getting-started/first-test.md)
 - [PostgreSQL](docs/providers/postgresql.md)
+- [SQL Server](docs/providers/sqlserver.md)
 - [RabbitMQ](docs/providers/rabbitmq.md)
 - [MassTransit](docs/providers/masstransit.md)
 - [Writing a resource](docs/providers/writing-a-resource.md)

@@ -67,6 +67,7 @@ Deferred: SqlServer, MassTransit, Http, Aspire, Diagnostics, benchmarks.
 | Testing | Core, Engine | none |
 | Testing.Xunit | Testing | xunit.v3.extensibility.core |
 | PostgreSql | Core | Testcontainers.PostgreSql, Npgsql, Respawn |
+| SqlServer | Core | Testcontainers.MsSql, Microsoft.Data.SqlClient, Respawn |
 | MassTransit | Core | MassTransit (v8) |
 | RabbitMQ | Core | Testcontainers.RabbitMq, RabbitMQ.Client |
 

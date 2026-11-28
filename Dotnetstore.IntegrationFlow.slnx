@@ -9,6 +9,7 @@
     <Project Path="src/Dotnetstore.IntegrationFlow.MassTransit/Dotnetstore.IntegrationFlow.MassTransit.csproj" />
     <Project Path="src/Dotnetstore.IntegrationFlow.PostgreSql/Dotnetstore.IntegrationFlow.PostgreSql.csproj" />
     <Project Path="src/Dotnetstore.IntegrationFlow.RabbitMQ/Dotnetstore.IntegrationFlow.RabbitMQ.csproj" />
+    <Project Path="src/Dotnetstore.IntegrationFlow.SqlServer/Dotnetstore.IntegrationFlow.SqlServer.csproj" />
     <Project Path="src/Dotnetstore.IntegrationFlow.Testing.Xunit/Dotnetstore.IntegrationFlow.Testing.Xunit.csproj" />
     <Project Path="src/Dotnetstore.IntegrationFlow.Testing/Dotnetstore.IntegrationFlow.Testing.csproj" />
   </Folder>
@@ -20,6 +21,7 @@
     <Project Path="tests/Dotnetstore.IntegrationFlow.MassTransit.Tests/Dotnetstore.IntegrationFlow.MassTransit.Tests.csproj" />
     <Project Path="tests/Dotnetstore.IntegrationFlow.PostgreSql.Tests/Dotnetstore.IntegrationFlow.PostgreSql.Tests.csproj" />
     <Project Path="tests/Dotnetstore.IntegrationFlow.RabbitMQ.Tests/Dotnetstore.IntegrationFlow.RabbitMQ.Tests.csproj" />
+    <Project Path="tests/Dotnetstore.IntegrationFlow.SqlServer.Tests/Dotnetstore.IntegrationFlow.SqlServer.Tests.csproj" />
     <Project Path="tests/Dotnetstore.IntegrationFlow.Testing.Tests/Dotnetstore.IntegrationFlow.Testing.Tests.csproj" />
     <Project Path="tests/Dotnetstore.IntegrationFlow.Testing.Xunit.Tests/Dotnetstore.IntegrationFlow.Testing.Xunit.Tests.csproj" />
   </Folder>

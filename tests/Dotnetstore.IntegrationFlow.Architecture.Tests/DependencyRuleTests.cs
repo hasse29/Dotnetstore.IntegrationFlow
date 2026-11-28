@@ -15,6 +15,7 @@ public class DependencyRuleTests
         ["MassTransit"] = (["Core"], ["MassTransit"]),
         ["PostgreSql"] = (["Core"], ["Testcontainers.PostgreSql", "Npgsql", "Respawn"]),
         ["RabbitMQ"] = (["Core"], ["Testcontainers.RabbitMq", "RabbitMQ.Client"]),
+        ["SqlServer"] = (["Core"], ["Testcontainers.MsSql", "Microsoft.Data.SqlClient", "Respawn"]),
         ["Testing"] = (["Core", "Engine"], []),
         ["Testing.Xunit"] = (["Testing"], ["xunit.v3.extensibility.core"]),
     };
@@ -31,6 +32,7 @@ public class DependencyRuleTests
     [InlineData("MassTransit")]
     [InlineData("PostgreSql")]
     [InlineData("RabbitMQ")]
+    [InlineData("SqlServer")]
     [InlineData("Testing")]
     [InlineData("Testing.Xunit")]
     public void Source_project_has_only_allowed_references(string project)
