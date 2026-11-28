@@ -12,4 +12,4 @@ The engine emits ILogger, ActivitySource and Meter data. A later Diagnostics pac
 
 ## Consequences
 
-Logging exists now. ActivitySource and Meter are not implemented yet; they are part of milestone M6.
+Logging, ActivitySource and Meter are implemented. The later package mentioned above was dropped by [ADR 0014](0014-no-diagnostics-package.md).

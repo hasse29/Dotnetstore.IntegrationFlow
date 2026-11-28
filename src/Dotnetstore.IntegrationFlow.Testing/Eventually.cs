@@ -66,6 +66,8 @@ public sealed class EventuallyAssertion
     {
         cancellationToken.ThrowIfCancellationRequested();
 
+        // The description is free text written by the test, so it is not recorded.
+        using var telemetry = AssertionTelemetry.Start("eventually", subject: null);
         using var timeout = new CancellationTokenSource(_timeout, _timeProvider);
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeout.Token);
         var token = linked.Token;
@@ -81,6 +83,7 @@ public sealed class EventuallyAssertion
                 // WaitAsync bounds conditions that ignore the token.
                 if (await _condition(token).WaitAsync(token).ConfigureAwait(false))
                 {
+                    telemetry.Passed();
                     return;
                 }
 

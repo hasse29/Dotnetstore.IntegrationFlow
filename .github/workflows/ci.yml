@@ -17,6 +17,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the version is derived from tags
       - uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
@@ -26,3 +28,10 @@ jobs:
       # Windows runners cannot run Linux containers. Exit code 8 means a project had no tests left.
       - if: runner.os == 'Windows'
         run: dotnet test --configuration Release --no-build --filter-not-trait "Category=Docker" --ignore-exit-code 8
+      - if: runner.os == 'Linux'
+        run: dotnet pack --configuration Release --no-build --output artifacts
+      - if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: artifacts/

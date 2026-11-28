@@ -46,6 +46,7 @@ public sealed class OrderedEventAssertion
             throw new InvalidOperationException("Add at least one step with Then<T>().");
         }
 
+        using var telemetry = AssertionTelemetry.Start("order", string.Join(",", _steps.Select(step => step.Name)));
         using var timeout = new CancellationTokenSource(_timeout, _timeProvider);
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeout.Token);
 
@@ -57,6 +58,7 @@ public sealed class OrderedEventAssertion
             {
                 if (_steps[next].Matches(message) && ++next == _steps.Count)
                 {
+                    telemetry.Passed();
                     return;
                 }
             }
@@ -80,6 +82,7 @@ public sealed class OrderedEventAssertion
 
         if (matched == _steps.Count)
         {
+            telemetry.Passed();
             return;
         }
 

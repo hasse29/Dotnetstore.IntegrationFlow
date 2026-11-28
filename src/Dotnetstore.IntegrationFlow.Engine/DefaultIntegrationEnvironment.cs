@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 
 namespace Dotnetstore.IntegrationFlow.Engine;
@@ -195,15 +196,40 @@ internal sealed class DefaultIntegrationEnvironment : IIntegrationEnvironment
             timeout.Token,
             _stopRequested.Token);
 
+        // Resource activities started below become children of this one.
+        using var activity = EngineTelemetry.StartActivity("environment.start");
+        var started = _settings.TimeProvider.GetTimestamp();
         var outcome = await _runner.StartAsync(abort).ConfigureAwait(false);
+        var succeeded = false;
 
         lock (_gate)
         {
             if (_state == EnvironmentState.Starting && outcome is { Failures.Count: 0, Unfinished.Count: 0 })
             {
                 _state = EnvironmentState.Running;
-                return;
+                succeeded = true;
             }
+        }
+
+        var result = succeeded ? "success"
+            : outcome.Failures.Count > 0 ? "failed"
+            : callerToken.IsCancellationRequested || _stopRequested.IsCancellationRequested ? "cancelled"
+            : "timeout";
+        EngineTelemetry.EnvironmentStarted(_settings.TimeProvider.GetElapsedTime(started), result);
+
+        if (succeeded)
+        {
+            return;
+        }
+
+        if (result == "timeout")
+        {
+            EngineTelemetry.TimedOut("startup");
+        }
+
+        if (result != "cancelled")
+        {
+            activity?.SetStatus(ActivityStatusCode.Error);
         }
 
         // Cleanup uses its own timeouts, never the token that may already be cancelled.
@@ -264,7 +290,13 @@ internal sealed class DefaultIntegrationEnvironment : IIntegrationEnvironment
             await start.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
         }
 
+        using var activity = EngineTelemetry.StartActivity("environment.stop");
         var errors = await _runner.StopAsync().ConfigureAwait(false);
+
+        if (errors.Count > 0)
+        {
+            activity?.SetStatus(ActivityStatusCode.Error);
+        }
 
         lock (_gate)
         {

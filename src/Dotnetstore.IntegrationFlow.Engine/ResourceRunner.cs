@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Dotnetstore.IntegrationFlow.Providers;
 using Microsoft.Extensions.Logging;
 
@@ -97,10 +98,13 @@ internal sealed class ResourceRunner(IReadOnlyList<ResourceNode> nodes, Environm
             return false;
         }
 
+        Activity? activity = null;
+
         try
         {
             token.ThrowIfCancellationRequested();
 
+            activity = EngineTelemetry.StartActivity("resource.start", node.Name);
             Log.ResourceStarting(logger, node.Name);
             var started = settings.TimeProvider.GetTimestamp();
             node.NeedsStop = true;
@@ -111,7 +115,9 @@ internal sealed class ResourceRunner(IReadOnlyList<ResourceNode> nodes, Environm
             token.ThrowIfCancellationRequested();
 
             node.Context.SetState(ResourceState.Running);
-            Log.ResourceReady(logger, node.Name, settings.TimeProvider.GetElapsedTime(started));
+            var elapsed = settings.TimeProvider.GetElapsedTime(started);
+            Log.ResourceReady(logger, node.Name, elapsed);
+            EngineTelemetry.ResourceStarted(node.Name, elapsed);
             return true;
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
@@ -122,6 +128,8 @@ internal sealed class ResourceRunner(IReadOnlyList<ResourceNode> nodes, Environm
         {
             node.Context.SetState(ResourceState.Failed);
             Log.ResourceStartFailed(logger, exception, node.Name);
+            EngineTelemetry.Failed(activity, exception);
+            EngineTelemetry.ResourceFailed(node.Name, "start");
 
             var failure = exception as ReadinessTimeoutException
                 ?? new ResourceStartupException(
@@ -144,6 +152,7 @@ internal sealed class ResourceRunner(IReadOnlyList<ResourceNode> nodes, Environm
         }
         finally
         {
+            activity?.Dispose();
             slots.Release();
         }
     }
@@ -151,6 +160,8 @@ internal sealed class ResourceRunner(IReadOnlyList<ResourceNode> nodes, Environm
     private async Task WaitForReadinessAsync(ResourceNode node, CancellationToken cancellationToken)
     {
         var options = node.Readiness;
+        var started = settings.TimeProvider.GetTimestamp();
+        using var activity = EngineTelemetry.StartActivity("resource.readiness", node.Name);
 
         using var timeout = new CancellationTokenSource(options.Timeout, settings.TimeProvider);
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeout.Token);
@@ -166,6 +177,7 @@ internal sealed class ResourceRunner(IReadOnlyList<ResourceNode> nodes, Environm
 
                 if (last.IsReady)
                 {
+                    EngineTelemetry.ResourceReady(node.Name, settings.TimeProvider.GetElapsedTime(started));
                     return;
                 }
             }
@@ -189,7 +201,11 @@ internal sealed class ResourceRunner(IReadOnlyList<ResourceNode> nodes, Environm
         }
 
         cancellationToken.ThrowIfCancellationRequested();
-        throw new ReadinessTimeoutException(node.Name, options.Timeout, last);
+
+        var failure = new ReadinessTimeoutException(node.Name, options.Timeout, last);
+        EngineTelemetry.TimedOut("readiness");
+        EngineTelemetry.Failed(activity, failure);
+        throw failure;
     }
 
     private async Task<ResourceShutdownException?> StopNodeAsync(
@@ -206,6 +222,7 @@ internal sealed class ResourceRunner(IReadOnlyList<ResourceNode> nodes, Environm
 
         Log.ResourceStopping(logger, node.Name);
         node.Context.SetState(ResourceState.Stopping);
+        using var activity = EngineTelemetry.StartActivity("resource.stop", node.Name);
 
         try
         {
@@ -220,6 +237,7 @@ internal sealed class ResourceRunner(IReadOnlyList<ResourceNode> nodes, Environm
             }
             catch (OperationCanceledException exception) when (token.IsCancellationRequested)
             {
+                EngineTelemetry.TimedOut("shutdown");
                 throw new TimeoutException($"Stop did not finish within {settings.ShutdownTimeout}.", exception);
             }
 
@@ -231,6 +249,8 @@ internal sealed class ResourceRunner(IReadOnlyList<ResourceNode> nodes, Environm
         {
             node.Context.SetState(ResourceState.Failed);
             Log.ResourceStopFailed(logger, exception, node.Name);
+            EngineTelemetry.Failed(activity, exception);
+            EngineTelemetry.ResourceFailed(node.Name, "stop");
             return new ResourceShutdownException(node.Name, exception);
         }
     }
