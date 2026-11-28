@@ -1,6 +1,6 @@
 # RabbitMQ
 
-Package: `Dotnetstore.IntegrationFlow.RabbitMQ` (not yet published). Requires a Docker engine that runs Linux containers.
+Package: `Dotnetstore.IntegrationFlow.RabbitMQ`. Requires a Docker engine that runs Linux containers.
 
 ## Add it to an environment
 
@@ -23,7 +23,7 @@ var connectionString = rabbit.ConnectionString; // give this to your application
 | `Username`, `Password` | `integration` |
 | `VirtualHost` | `/` |
 | `EnableManagementPlugin` | `false`; when `true`, see `ManagementUri` |
-| `SerializerOptions` | `JsonSerializerOptions.Web` (camel case) |
+| `SerializerOptions` | `JsonSerializerOptions.Web` (camel case), requiring constructor parameters |
 | `Readiness` | probe every 500 ms for up to 60 s |
 
 `Map<T>` states where a type is published, so publishing and observing need not repeat it.
@@ -98,7 +98,18 @@ Observers share a broker, so filter by correlation ID when tests run in parallel
 
 Bodies are read as JSON. When one observer binds several types to the same exchange, the routing key decides which type to use. If that is not possible, `Payload` is null and `PayloadError` says why. A body that cannot be read is recorded the same way, and observation continues.
 
-Envelope formats, such as MassTransit's, are not understood.
+**A body that does not fit is an error, within limits.** A body lacking a constructor parameter of the type is reported, which covers records. Two cases are still accepted:
+
+- A class with settable properties, which keeps its default values.
+- Extra fields, which are ignored, so that publishers can add fields.
+
+A publisher that leaves fields out, for example nulls, now fails this check. Give the parameter a default value, or restore lenient reading:
+
+```csharp
+options.SerializerOptions = JsonSerializerOptions.Web;
+```
+
+MassTransit envelopes are recognized by their content type and reported as errors. Use the [MassTransit adapter](masstransit.md) for them.
 
 ## Records for these examples
 

@@ -62,4 +62,4 @@ await bus.Faulted.ShouldContain<OrderSubmitted>()
 
 ## Do not read MassTransit messages with the RabbitMQ observer
 
-MassTransit wraps each message in an envelope. `rabbit.Messages.ObserveAsync(o => o.Bind<T>(...))` expects the message itself as the body, so it can produce an object with default values instead of an error. Use this adapter for MassTransit messages.
+MassTransit wraps each message in an envelope. `rabbit.Messages.ObserveAsync(o => o.Bind<T>(...))` does not read it: from 0.2.0 such a message is recorded with a `PayloadError`. Version 0.1.0 could return an object with default values instead. Use this adapter for MassTransit messages.

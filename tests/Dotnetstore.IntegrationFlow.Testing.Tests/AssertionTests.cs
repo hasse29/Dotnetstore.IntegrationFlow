@@ -47,6 +47,24 @@ internal sealed class FakeLog : IMessageLog
         return this;
     }
 
+    public FakeLog AddUnreadable(Exception error)
+    {
+        lock (_messages)
+        {
+            _messages.Add(new ObservedMessage
+            {
+                Source = "events",
+                RoutingKey = "key",
+                Body = default,
+                ReceivedAt = default,
+                PayloadError = error,
+            });
+        }
+
+        _changes.Writer.TryWrite(true);
+        return this;
+    }
+
     public FakeLog End()
     {
         _changes.Writer.TryComplete();
@@ -81,6 +99,25 @@ internal sealed class FakeLog : IMessageLog
                 _changes.Reader.TryRead(out _);
             }
         }
+    }
+}
+
+public class PayloadErrorDescriptionTests
+{
+    [Fact]
+    public async Task Only_our_own_error_messages_are_printed()
+    {
+        var log = new FakeLog()
+            .AddUnreadable(new IntegrationFlowException("use the other observer"))
+            .AddUnreadable(new FormatException("quotes secret body"))
+            .End();
+
+        var failure = await Assert.ThrowsAsync<EventAssertionException>(
+            () => log.ShouldContain<Created>().VerifyAsync(TestContext.Current.CancellationToken));
+
+        Assert.Contains("use the other observer", failure.Message, StringComparison.Ordinal);
+        Assert.Contains(nameof(FormatException), failure.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("secret", failure.Message, StringComparison.Ordinal);
     }
 }
 

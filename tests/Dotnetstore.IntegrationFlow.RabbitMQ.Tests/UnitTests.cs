@@ -1,3 +1,5 @@
+using System.Text;
+using System.Text.Json;
 using Dotnetstore.IntegrationFlow.Messaging;
 
 namespace Dotnetstore.IntegrationFlow.RabbitMQ.Tests;
@@ -53,6 +55,53 @@ public class ObserverBindingTests
         var resolved = ObserverBinding.ResolvePayloadType([new("events", "#", null)], "events", "a");
 
         Assert.Equal((null, null), resolved);
+    }
+}
+
+public class PayloadReaderTests
+{
+    private static readonly JsonSerializerOptions Default = new RabbitMqOptions().SerializerOptions;
+
+    private static (object? Payload, Exception? Error) Read(
+        string json,
+        JsonSerializerOptions? options = null,
+        string? contentType = "application/json") =>
+        PayloadReader.Read(Encoding.UTF8.GetBytes(json), typeof(OrderCreated), contentType, options ?? Default);
+
+    [Theory]
+    [InlineData("""{"orderId":42}""")]
+    [InlineData("""{"orderId":42,"addedLater":true}""")]
+    public void A_fitting_body_is_read_even_with_extra_fields(string json) =>
+        Assert.Equal((new OrderCreated(42), null), Read(json));
+
+    [Theory]
+    [InlineData("""{"foo":1}""")]
+    [InlineData("""{"messageId":"1","message":{"orderId":42}}""")]
+    [InlineData("{}")]
+    [InlineData("null")]
+    [InlineData("not json")]
+    public void A_body_that_does_not_fit_is_an_error(string json)
+    {
+        var (payload, error) = Read(json);
+
+        Assert.Null(payload);
+        Assert.IsType<JsonException>(error, exactMatch: false);
+    }
+
+    [Fact]
+    public void Lenient_reading_can_be_restored() =>
+        Assert.Equal(new OrderCreated(0), Read("""{"foo":1}""", JsonSerializerOptions.Web).Payload);
+
+    [Theory]
+    [InlineData("application/vnd.masstransit+json")]
+    [InlineData("application/vnd.masstransit+msgpack")]
+    public void MassTransit_envelopes_point_to_the_adapter_without_quoting_the_body(string contentType)
+    {
+        var (payload, error) = Read("""{"orderId":42,"secret":"hunter2"}""", contentType: contentType);
+
+        Assert.Null(payload);
+        Assert.Contains("Dotnetstore.IntegrationFlow.MassTransit", error!.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("hunter2", error.Message, StringComparison.Ordinal);
     }
 }
 

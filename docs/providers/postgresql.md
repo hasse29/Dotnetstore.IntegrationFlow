@@ -1,6 +1,6 @@
 # PostgreSQL
 
-Package: `Dotnetstore.IntegrationFlow.PostgreSql` (not yet published). Requires a Docker engine that runs Linux containers.
+Package: `Dotnetstore.IntegrationFlow.PostgreSql`. Requires a Docker engine that runs Linux containers.
 
 ## Add it to an environment
 

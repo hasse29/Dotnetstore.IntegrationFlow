@@ -129,15 +129,7 @@ public sealed class RabbitMqObserver : IMessageLog, IAsyncDisposable
 
         if (type is not null)
         {
-            try
-            {
-                payload = JsonSerializer.Deserialize(body, type, _serializerOptions);
-            }
-            catch (Exception exception)
-            {
-                // Recorded, not thrown: one bad message must not end the observation.
-                error = exception;
-            }
+            (payload, error) = PayloadReader.Read(body, type, properties.ContentType, _serializerOptions);
         }
 
         return new ObservedMessage

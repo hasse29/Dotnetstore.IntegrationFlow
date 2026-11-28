@@ -38,8 +38,13 @@ internal static class MessageDescription
 
             if (message.PayloadError is not null)
             {
-                // The type only: serializer messages can quote the body.
                 text.Append(", error ").Append(message.PayloadError.GetType().Name);
+
+                // Other messages, such as a serializer's, can quote the body.
+                if (message.PayloadError is IntegrationFlowException)
+                {
+                    text.Append(": ").Append(message.PayloadError.Message);
+                }
             }
         }
 
