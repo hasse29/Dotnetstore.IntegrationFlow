@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org). Below 1.0, a minor version may change the public API.
 
+## 0.3.0 (unreleased)
+
+- `MassTransitObserver` has `Attempts`, one entry per consumer run, and `OutboxDelivered`, what the Entity Framework outbox delivers.
+- Observed messages are counted in the `integrationflow.messages.observed` metric.
+- Fixed: with delayed or scheduled redelivery, `Consumed` also had an entry for each delivery on which the consumer threw. MassTransit reports its redelivery filter as a consumer; those reports are now skipped.
+
 ## 0.2.0 (2026-11-28)
 
 - New package `Dotnetstore.IntegrationFlow.MassTransit` for MassTransit v8.

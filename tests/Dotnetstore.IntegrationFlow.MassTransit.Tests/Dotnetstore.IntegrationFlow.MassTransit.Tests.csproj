@@ -3,11 +3,14 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
     <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="MassTransit.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="../../samples/MassTransitOrders/MassTransitOrders.csproj" />
     <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.MassTransit/Dotnetstore.IntegrationFlow.MassTransit.csproj" />
+    <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.PostgreSql/Dotnetstore.IntegrationFlow.PostgreSql.csproj" />
     <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.RabbitMQ/Dotnetstore.IntegrationFlow.RabbitMQ.csproj" />
     <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.Testing.Xunit/Dotnetstore.IntegrationFlow.Testing.Xunit.csproj" />
   </ItemGroup>

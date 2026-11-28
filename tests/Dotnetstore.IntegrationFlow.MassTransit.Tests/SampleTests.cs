@@ -86,5 +86,9 @@ public sealed class MassTransitSampleTests(OrdersFixture fixture) : IClassFixtur
             .WhereMessage(message => message.Failure is InvalidOperationException)
             .Where(order => order.OrderId == orderId)
             .VerifyAsync(Token);
+
+        // The first run and the two retries of the sample.
+        Assert.Equal(3, fixture.Bus.Attempts.Messages.Count(attempt =>
+            attempt.Payload is OrderSubmitted order && order.OrderId == orderId));
     }
 }

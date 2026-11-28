@@ -41,6 +41,8 @@ Dispose the observer after the application. The complete version is in the [test
 | `Published` | The bus published the message, including the `Fault<T>` events MassTransit publishes itself |
 | `Consumed` | One consumer finished successfully; two consumers give two entries |
 | `Faulted` | Handling failed after any retries, or the message could not be read |
+| `Attempts` | A consumer ran once, whether or not it threw; retries and redeliveries each give an entry |
+| `OutboxDelivered` | The Entity Framework outbox handed a message to the transport |
 
 `ConsumerName` names the consumer and `Failure` holds the exception:
 
@@ -50,15 +52,53 @@ await bus.Faulted.ShouldContain<OrderSubmitted>()
     .VerifyAsync(cancellationToken);
 ```
 
+## Retries
+
+Wait for the outcome, then count the attempts:
+
+```csharp
+await bus.Faulted.ShouldContain<OrderSubmitted>().VerifyAsync(cancellationToken);
+
+Assert.Equal(3, bus.Attempts.Messages.Count(attempt => attempt.ConsumerName == typeof(ReserveStockConsumer).FullName));
+```
+
+This works whether retry is configured on the bus, the endpoint or the consumer.
+
+## The Entity Framework outbox
+
+Messages that go through the outbox are not in `Published`. `OutboxDelivered` records them when the outbox delivers them, which for publishers is after `SaveChanges`:
+
+```csharp
+await publishEndpoint.Publish(new OrderSubmitted(orderId, 1), cancellationToken);
+
+await bus.OutboxDelivered.ShouldNotContain<OrderSubmitted>()
+    .Within(TimeSpan.FromSeconds(1))
+    .VerifyAsync(cancellationToken);
+
+await dbContext.SaveChangesAsync(cancellationToken);
+
+await bus.OutboxDelivered.ShouldContain<OrderSubmitted>()
+    .Where(order => order.OrderId == orderId)
+    .VerifyAsync(cancellationToken);
+```
+
+An absence only covers the time you wait, and the outbox delivers on its own schedule, so choose a window longer than its `QueryDelay`.
+
+The message is read back from the stored envelope. With a non-default serializer, a generic message type or a custom message URN, the entry has a `PayloadError` and no `Payload`.
+
+The **in-memory** outbox needs nothing special: its messages appear in `Published` when they are actually sent, and not at all if the consumer fails.
+
+## Notes
+
 `Published` is not proof of delivery. Entries in one log are not ordered relative to another: a consumer can start before the publish is recorded.
 
 ## Limitations
 
 - Only a bus **in the test process** is observed.
 - **Sent** messages are recorded when consumed, but not in `Published`.
-- **Retries are not counted.** MassTransit's observers report a failure once, after the last attempt. Count attempts in the application if you need to.
+- `Attempts` covers consumers on endpoints created by `ConfigureEndpoints`. Endpoints you configure yourself with `ReceiveEndpoint`, sagas and handlers are not counted.
 - `CorrelationId` is MassTransit's correlation ID. `CausationId` is not set.
-- Tested with the RabbitMQ and in-memory transports. Multiple buses, the MassTransit test harness and the transactional outbox are untested.
+- Tested with the RabbitMQ and in-memory transports. The outbox is tested with PostgreSQL. Multiple buses and the MassTransit test harness are untested.
 
 ## Do not read MassTransit messages with the RabbitMQ observer
 

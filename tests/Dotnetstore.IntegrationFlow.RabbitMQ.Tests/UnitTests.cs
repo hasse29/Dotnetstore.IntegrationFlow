@@ -1,3 +1,4 @@
+using System.Diagnostics.Metrics;
 using System.Text;
 using System.Text.Json;
 using Dotnetstore.IntegrationFlow.Messaging;
@@ -115,7 +116,7 @@ public class MessageLogTests
     [Fact]
     public async Task Every_reader_sees_all_messages_from_the_start_and_follows_new_ones()
     {
-        var log = new MessageLog();
+        var log = new MessageLog("test");
         log.Add(Message("first"));
         await using var reader = log.ReadAllAsync(Token).GetAsyncEnumerator(Token);
 
@@ -134,7 +135,7 @@ public class MessageLogTests
     [Fact]
     public async Task A_failure_is_thrown_after_the_recorded_messages()
     {
-        var log = new MessageLog(RabbitMqObserver.ObservationFailed);
+        var log = new MessageLog("test", RabbitMqObserver.ObservationFailed);
         log.Add(Message("first"));
         log.Complete(new IOException("gone"));
         log.Complete();
@@ -155,13 +156,56 @@ public class MessageLogTests
     [Fact]
     public async Task Waiting_can_be_cancelled()
     {
-        var log = new MessageLog();
+        var log = new MessageLog("test");
         using var cancellation = new CancellationTokenSource();
 
         var read = log.ReadAllAsync(cancellation.Token).ToListAsync(cancellation.Token).AsTask();
         await cancellation.CancelAsync();
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => read);
+    }
+}
+
+public class MessageMetricTests
+{
+    [Fact]
+    public void Recorded_messages_are_counted_without_names_or_messages()
+    {
+        // Listeners are process-wide, so this log has an observation name of its own.
+        var observation = $"test-{Guid.NewGuid():N}";
+        var counted = new List<Dictionary<string, object?>>();
+        using var listener = new MeterListener
+        {
+            InstrumentPublished = (instrument, meters) =>
+            {
+                if (instrument.Name == "integrationflow.messages.observed")
+                {
+                    meters.EnableMeasurementEvents(instrument);
+                }
+            },
+        };
+        listener.SetMeasurementEventCallback<long>((_, value, tags, _) =>
+        {
+            var found = tags.ToArray().ToDictionary(tag => tag.Key, tag => tag.Value);
+
+            if (Equals(found.GetValueOrDefault("integrationflow.observation"), observation))
+            {
+                counted.Add(found);
+            }
+        });
+        listener.Start();
+        var log = new MessageLog(observation);
+        var message = new ObservedMessage { Source = "events", RoutingKey = "key", Body = default, ReceivedAt = default };
+
+        log.Add(message);
+        log.Add(message with { PayloadError = new FormatException("secret") });
+        log.Complete();
+        log.Add(message);
+
+        Assert.Equal(2, counted.Count);
+        Assert.Equal(["integrationflow.observation"], counted[0].Keys);
+        Assert.Equal(typeof(FormatException).FullName, counted[1]["error.type"]);
+        Assert.DoesNotContain(counted[1].Values, value => $"{value}".Contains("secret", StringComparison.Ordinal));
     }
 }
 

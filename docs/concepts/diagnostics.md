@@ -52,9 +52,10 @@ Resource activities carry `integrationflow.resource.name`. Failures set the erro
 | `integrationflow.assertion.duration` | s | `kind`, `outcome` |
 | `integrationflow.resource.failures` | count | resource name, `operation` |
 | `integrationflow.timeouts` | count | `kind` |
+| `integrationflow.messages.observed` | count | `integrationflow.observation`, `error.type` |
 
 ## What is left out
 
 Traces and metrics never include exception messages, connection strings, message bodies or the descriptions you give assertions. Logs from the environment and the containers can include exception messages, so treat them as you treat other test output.
 
-Message observation has no metrics of its own yet.
+`integrationflow.observation` is `broker` for the RabbitMQ observer, and `published`, `consumed`, `faulted`, `attempt` or `outbox` for the MassTransit logs. Names of exchanges and queues are not recorded.

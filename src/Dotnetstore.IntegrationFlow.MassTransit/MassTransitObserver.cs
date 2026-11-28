@@ -12,15 +12,18 @@ namespace Dotnetstore.IntegrationFlow.MassTransit;
 /// </remarks>
 public sealed class MassTransitObserver : IDisposable
 {
-    private readonly MessageLog _published = new();
-    private readonly MessageLog _consumed = new();
-    private readonly MessageLog _faulted = new();
+    private readonly MessageLog _published = new("published");
+    private readonly MessageLog _consumed = new("consumed");
+    private readonly MessageLog _faulted = new("faulted");
+    private readonly MessageLog _attempts = new("attempt");
+    private readonly MessageLog _outboxDelivered = new("outbox");
 
     /// <summary>Creates an observer with empty logs.</summary>
-    public MassTransitObserver() => Recorder = new Recorder(_published, _consumed, _faulted);
+    public MassTransitObserver() =>
+        Recorder = new Recorder(_published, _consumed, _faulted, _attempts, _outboxDelivered);
 
     /// <summary>
-    /// Messages the bus has published, including the <c>Fault&lt;T&gt;</c> events MassTransit publishes
+    /// Messages the bus has published, except through the Entity Framework outbox, including the <c>Fault&lt;T&gt;</c> events MassTransit publishes
     /// itself. Sent messages are not included.
     /// </summary>
     public IMessageLog Published => _published;
@@ -37,6 +40,20 @@ public sealed class MassTransitObserver : IDisposable
     /// </summary>
     public IMessageLog Faulted => _faulted;
 
+    /// <summary>
+    /// One entry each time a consumer has run, including retries and redeliveries.
+    /// <see cref="ObservedMessage.ConsumerName"/> names it, and <see cref="ObservedMessage.Failure"/>
+    /// is set when that attempt threw. Only consumers on endpoints created by
+    /// <c>ConfigureEndpoints</c> are counted.
+    /// </summary>
+    public IMessageLog Attempts => _attempts;
+
+    /// <summary>
+    /// Messages the Entity Framework outbox has handed to the transport, whether they were published
+    /// or sent. These are not in <see cref="Published"/>.
+    /// </summary>
+    public IMessageLog OutboxDelivered => _outboxDelivered;
+
     internal Recorder Recorder { get; }
 
     /// <summary>Ends the logs. What they have recorded stays readable.</summary>
@@ -45,5 +62,7 @@ public sealed class MassTransitObserver : IDisposable
         _published.Complete();
         _consumed.Complete();
         _faulted.Complete();
+        _attempts.Complete();
+        _outboxDelivered.Complete();
     }
 }
