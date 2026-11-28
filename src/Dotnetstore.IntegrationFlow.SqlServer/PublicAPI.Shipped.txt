@@ -1,1 +1,30 @@
 #nullable enable
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.AcceptEula.get -> bool
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.AcceptEula.set -> void
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.Database.get -> string!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.Database.set -> void
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.Image.get -> string!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.Image.set -> void
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.Password.get -> string!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.Password.set -> void
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.Readiness.get -> Dotnetstore.IntegrationFlow.Providers.ReadinessOptions!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.Readiness.set -> void
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions.SqlServerOptions() -> void
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResetOptions
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResetOptions.ExcludedSchemas.get -> System.Collections.Generic.IList<string!>!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResetOptions.ExcludedTables.get -> System.Collections.Generic.IList<string!>!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResetOptions.IncludedSchemas.get -> System.Collections.Generic.IList<string!>!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResetOptions.RestartIdentities.get -> bool
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResetOptions.RestartIdentities.set -> void
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResetOptions.SqlServerResetOptions() -> void
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResource
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResource.ConnectionString.get -> string!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResource.Name.get -> string!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResource.ResetAsync(System.Action<Dotnetstore.IntegrationFlow.SqlServer.SqlServerResetOptions!>! configure, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResource.ResetAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.SqlServer.SqlServerResource.State.get -> Dotnetstore.IntegrationFlow.ResourceState
+Dotnetstore.IntegrationFlow.SqlServerBuilderExtensions
+const Dotnetstore.IntegrationFlow.SqlServerBuilderExtensions.DefaultSqlServerName = "sqlserver" -> string!
+static Dotnetstore.IntegrationFlow.SqlServerBuilderExtensions.WithSqlServer(this Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder! builder, System.Action<Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions!>! configure) -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!
+static Dotnetstore.IntegrationFlow.SqlServerBuilderExtensions.WithSqlServer(this Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder! builder, string! name, System.Action<Dotnetstore.IntegrationFlow.SqlServer.SqlServerOptions!>! configure) -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!

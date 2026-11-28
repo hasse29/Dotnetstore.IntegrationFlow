@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org). Below 1.0, a minor version may change the public API.
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-11-28)
 
 - New package `Dotnetstore.IntegrationFlow.SqlServer`: a SQL Server container with data reset. It requires accepting Microsoft's license with `AcceptEula`.
 
