@@ -12,11 +12,11 @@
 
 # 0. Current state (read this first)
 
-Updated 2026-11-28. Sections 1–23 below are the **original specification**. They still describe the vision and the rules to follow, but their code samples are design targets, not the actual API. Where they differ from this section or from an accepted decision record, those win.
+Updated 2026-11-29. Sections 1–23 below are the **original specification**. They still describe the vision and the rules to follow, but their code samples are design targets, not the actual API. Where they differ from this section or from an accepted decision record, those win.
 
 ## Released
 
-`0.1.0`–`0.4.0` are on NuGet. All packages share one version.
+`0.1.0`–`0.5.0` are on NuGet. All packages share one version.
 
 | Package (`Dotnetstore.IntegrationFlow.*`) | Provides | References |
 |---|---|---|
@@ -26,7 +26,7 @@ Updated 2026-11-28. Sections 1–23 below are the **original specification**. Th
 | `SqlServer` | SQL Server container and data reset | Core |
 | `RabbitMQ` | RabbitMQ container, publishing, broker observation | Core |
 | `MassTransit` | In-process observation of a MassTransit v8 bus | Core |
-| `Testing` | Event, ordering and eventual assertions | Core, Engine |
+| `Testing` | Event, ordering, eventual and consistency assertions | Core, Engine |
 | `Testing.Xunit` | xUnit v3 fixture | Testing |
 
 Samples: `samples/OrderWorkflow` and `samples/MassTransitOrders`. Shared internal source is in `shared/`.
