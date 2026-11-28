@@ -1,8 +1,8 @@
 namespace Dotnetstore.IntegrationFlow.Messaging;
 
 /// <summary>
-/// A message seen by an observer. Observing a message says that the broker routed it to the
-/// observer; it says nothing about whether an application consumed or processed it.
+/// A message in an observation log. What its presence proves depends on the log: a broker observer
+/// shows that the message was routed to it, not that an application consumed or processed it.
 /// </summary>
 public sealed record ObservedMessage
 {
@@ -36,6 +36,12 @@ public sealed record ObservedMessage
     /// here or the body could not be read.
     /// </summary>
     public object? Payload { get; init; }
+
+    /// <summary>The consumer that handled the message, in logs that record consumption.</summary>
+    public string? ConsumerName { get; init; }
+
+    /// <summary>Why handling the message failed, in logs that record failures.</summary>
+    public Exception? Failure { get; init; }
 
     /// <summary>Why <see cref="Payload"/> could not be produced, if that was attempted.</summary>
     public Exception? PayloadError { get; init; }

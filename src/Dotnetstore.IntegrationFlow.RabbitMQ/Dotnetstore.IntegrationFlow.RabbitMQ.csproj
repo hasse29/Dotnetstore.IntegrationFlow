@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <Compile Include="../../shared/ResourceReaperGuard.cs" Link="ResourceReaperGuard.cs" />
+    <Compile Include="../../shared/MessageLog.cs" Link="MessageLog.cs" />
   </ItemGroup>
 
 </Project>
