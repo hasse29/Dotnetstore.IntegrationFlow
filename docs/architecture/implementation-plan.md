@@ -1,6 +1,6 @@
 # IntegrationFlow implementation plan
 
-**Status:** Approved 2026-11-28. M0–M6 are implemented. Decisions are recorded in [decisions/](decisions/).
+**Status:** Approved 2026-11-28. M0–M6 and the MassTransit adapter are implemented. Decisions are recorded in [decisions/](decisions/).
 **Date:** 2026-11-28
 
 ## 0. Repository inspection (before M0)
@@ -67,6 +67,7 @@ Deferred: SqlServer, MassTransit, Http, Aspire, Diagnostics, benchmarks.
 | Testing | Core, Engine | none |
 | Testing.Xunit | Testing | xunit.v3.extensibility.core |
 | PostgreSql | Core | Testcontainers.PostgreSql, Npgsql, Respawn |
+| MassTransit | Core | MassTransit (v8) |
 | RabbitMQ | Core | Testcontainers.RabbitMq, RabbitMQ.Client |
 
 Each test project references the project it tests. EndToEnd references the sample, both providers and Testing.Xunit. Architecture tests enforce this table.
@@ -267,11 +268,11 @@ await observer.ShouldContain<OrderCreated>()
 | M5 | Testing assertions, xUnit adapter, OrderWorkflow sample | The §17 acceptance scenario passes repeatedly |
 | M6 | Diagnostics, hardening, docs, packaging (MinVer, PublicApiAnalyzers) | Release candidate; publishing waits for explicit approval |
 
-MassTransit (spec Sprint 6) moves after M6.
+MassTransit (spec Sprint 6) moves after M6; see [ADR 0016](decisions/0016-masstransit-v8-and-observers.md).
 
 ## Decisions taken (2026-11-28)
 
 1. Deviations D1–D9 are approved.
 2. The prefix is `Dotnetstore.IntegrationFlow.*`.
-3. MassTransit is deferred past the MVP. The v8 or v9 choice is still open.
+3. MassTransit is deferred past the MVP. Decided later: v8, see [ADR 0016](decisions/0016-masstransit-v8-and-observers.md).
 4. The repository is <https://github.com/hasse29/Dotnetstore.IntegrationFlow>.

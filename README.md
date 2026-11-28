@@ -49,10 +49,11 @@ await observer.ShouldContain<OrderCreated>()
 | `Engine` | Dependency graph, parallel startup, readiness, cleanup |
 | `PostgreSql` | PostgreSQL container and data reset |
 | `RabbitMQ` | RabbitMQ container, publishing and message observation |
+| `MassTransit` | Observation of published, consumed and faulted messages (MassTransit v8) |
 | `Testing` | Event assertions and eventual assertions |
 | `Testing.Xunit` | xUnit v3 fixture |
 
-Project names start with `Dotnetstore.IntegrationFlow.`. Not included yet: MassTransit and SQL Server.
+Project names start with `Dotnetstore.IntegrationFlow.`. Not included yet: SQL Server.
 
 ## Build and test
 
@@ -70,10 +71,11 @@ Without Docker: `dotnet test --filter-not-trait "Category=Docker" --ignore-exit-
 - [Your first integration test](docs/getting-started/first-test.md)
 - [PostgreSQL](docs/providers/postgresql.md)
 - [RabbitMQ](docs/providers/rabbitmq.md)
+- [MassTransit](docs/providers/masstransit.md)
 - [Writing a resource](docs/providers/writing-a-resource.md)
 - [Environment lifecycle](docs/concepts/lifecycle.md)
 - [Diagnostics](docs/concepts/diagnostics.md)
-- [Sample application](samples/OrderWorkflow)
+- Sample applications: [order workflow](samples/OrderWorkflow), [MassTransit](samples/MassTransitOrders)
 - [Implementation plan](docs/architecture/implementation-plan.md) and [decisions](docs/architecture/decisions/)
 
 ## Contributing

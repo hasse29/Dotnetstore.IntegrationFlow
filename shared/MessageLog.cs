@@ -1,10 +1,10 @@
 using System.Runtime.CompilerServices;
-using Dotnetstore.IntegrationFlow.Messaging;
 
-namespace Dotnetstore.IntegrationFlow.RabbitMQ;
+namespace Dotnetstore.IntegrationFlow.Messaging;
 
-/// <summary>An append-only message list that readers can follow.</summary>
-internal sealed class MessageLog : IMessageLog
+/// <summary>An append-only message list that readers can follow. Compiled into each adapter.</summary>
+/// <param name="describeFailure">Turns the failure that ended the log into the exception readers get.</param>
+internal sealed class MessageLog(Func<Exception, Exception>? describeFailure = null) : IMessageLog
 {
     private readonly Lock _gate = new();
     private readonly List<ObservedMessage> _messages = [];
@@ -56,8 +56,7 @@ internal sealed class MessageLog : IMessageLog
                 }
                 else if (_failure is not null)
                 {
-                    throw new RabbitMqMessagingException(
-                        $"Observation stopped, so messages may have been missed: {_failure.Message}", _failure);
+                    throw describeFailure?.Invoke(_failure) ?? _failure;
                 }
                 else
                 {

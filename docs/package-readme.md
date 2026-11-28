@@ -10,6 +10,7 @@ This package is part of a set. Start with the [documentation](https://github.com
 | `Dotnetstore.IntegrationFlow.Engine` | Orchestration: dependencies, startup, readiness, cleanup |
 | `Dotnetstore.IntegrationFlow.PostgreSql` | PostgreSQL container and data reset |
 | `Dotnetstore.IntegrationFlow.RabbitMQ` | RabbitMQ container, publishing and message observation |
+| `Dotnetstore.IntegrationFlow.MassTransit` | Observation of MassTransit v8 buses |
 | `Dotnetstore.IntegrationFlow.Testing` | Event and eventual assertions |
 | `Dotnetstore.IntegrationFlow.Testing.Xunit` | xUnit v3 fixture |
 

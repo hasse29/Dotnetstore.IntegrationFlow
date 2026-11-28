@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../samples/MassTransitOrders/MassTransitOrders.csproj" />
+    <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.MassTransit/Dotnetstore.IntegrationFlow.MassTransit.csproj" />
+    <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.RabbitMQ/Dotnetstore.IntegrationFlow.RabbitMQ.csproj" />
+    <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.Testing.Xunit/Dotnetstore.IntegrationFlow.Testing.Xunit.csproj" />
+  </ItemGroup>
+</Project>

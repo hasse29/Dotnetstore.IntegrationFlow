@@ -12,6 +12,7 @@ public class DependencyRuleTests
     {
         ["Core"] = ([], ["Microsoft.Extensions.Logging.Abstractions"]),
         ["Engine"] = (["Core"], ["Microsoft.Extensions.Logging.Abstractions"]),
+        ["MassTransit"] = (["Core"], ["MassTransit"]),
         ["PostgreSql"] = (["Core"], ["Testcontainers.PostgreSql", "Npgsql", "Respawn"]),
         ["RabbitMQ"] = (["Core"], ["Testcontainers.RabbitMq", "RabbitMQ.Client"]),
         ["Testing"] = (["Core", "Engine"], []),
@@ -27,6 +28,7 @@ public class DependencyRuleTests
     [Theory]
     [InlineData("Core")]
     [InlineData("Engine")]
+    [InlineData("MassTransit")]
     [InlineData("PostgreSql")]
     [InlineData("RabbitMQ")]
     [InlineData("Testing")]

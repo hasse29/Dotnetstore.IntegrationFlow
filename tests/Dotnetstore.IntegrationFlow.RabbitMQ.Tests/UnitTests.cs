@@ -85,7 +85,7 @@ public class MessageLogTests
     [Fact]
     public async Task A_failure_is_thrown_after_the_recorded_messages()
     {
-        var log = new MessageLog();
+        var log = new MessageLog(RabbitMqObserver.ObservationFailed);
         log.Add(Message("first"));
         log.Complete(new IOException("gone"));
         log.Complete();

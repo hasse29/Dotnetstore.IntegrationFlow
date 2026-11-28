@@ -1,0 +1,9 @@
+#nullable enable
+Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver
+Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.Consumed.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
+Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.Dispose() -> void
+Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.Faulted.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
+Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.MassTransitObserver() -> void
+Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.Published.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
+Dotnetstore.IntegrationFlow.MassTransitServiceCollectionExtensions
+static Dotnetstore.IntegrationFlow.MassTransitServiceCollectionExtensions.AddMassTransitObserver(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver! observer) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

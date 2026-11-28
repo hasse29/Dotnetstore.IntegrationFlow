@@ -13,7 +13,10 @@ namespace Dotnetstore.IntegrationFlow.RabbitMQ;
 /// </summary>
 public sealed class RabbitMqObserver : IMessageLog, IAsyncDisposable
 {
-    private readonly MessageLog _log = new();
+    private readonly MessageLog _log = new(ObservationFailed);
+
+    internal static Exception ObservationFailed(Exception failure) => new RabbitMqMessagingException(
+        $"Observation stopped, so messages may have been missed: {failure.Message}", failure);
     private readonly IChannel _channel;
     private readonly IReadOnlyList<ObserverBinding> _bindings;
     private readonly JsonSerializerOptions _serializerOptions;
