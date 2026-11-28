@@ -1,5 +1,1 @@
 #nullable enable
-Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.ConsumerName.get -> string?
-Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.ConsumerName.init -> void
-Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Failure.get -> System.Exception?
-Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Failure.init -> void

@@ -135,3 +135,7 @@ static Dotnetstore.IntegrationFlow.Providers.ReadinessResult.NotReady(string! de
 static Dotnetstore.IntegrationFlow.Providers.ReadinessResult.Ready.get -> Dotnetstore.IntegrationFlow.Providers.ReadinessResult!
 static Dotnetstore.IntegrationFlow.Providers.ReadinessResult.operator !=(Dotnetstore.IntegrationFlow.Providers.ReadinessResult? left, Dotnetstore.IntegrationFlow.Providers.ReadinessResult? right) -> bool
 static Dotnetstore.IntegrationFlow.Providers.ReadinessResult.operator ==(Dotnetstore.IntegrationFlow.Providers.ReadinessResult? left, Dotnetstore.IntegrationFlow.Providers.ReadinessResult? right) -> bool
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.ConsumerName.get -> string?
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.ConsumerName.init -> void
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Failure.get -> System.Exception?
+Dotnetstore.IntegrationFlow.Messaging.ObservedMessage.Failure.init -> void
