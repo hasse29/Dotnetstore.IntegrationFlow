@@ -12,6 +12,7 @@ public class DependencyRuleTests
     {
         ["Core"] = ([], ["Microsoft.Extensions.Logging.Abstractions"]),
         ["Engine"] = (["Core"], ["Microsoft.Extensions.Logging.Abstractions"]),
+        ["PostgreSql"] = (["Core"], ["Testcontainers.PostgreSql", "Npgsql", "Respawn"]),
     };
 
     [Fact]
@@ -23,6 +24,7 @@ public class DependencyRuleTests
     [Theory]
     [InlineData("Core")]
     [InlineData("Engine")]
+    [InlineData("PostgreSql")]
     public void Source_project_has_only_allowed_references(string project)
     {
         var document = XDocument.Load(

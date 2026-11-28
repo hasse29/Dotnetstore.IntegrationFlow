@@ -8,7 +8,8 @@ Integration testing for distributed .NET applications. Test the entire flow, not
 |---|---|
 | Core contracts | Implemented |
 | Engine: dependency graph, parallel startup, readiness, cleanup | Implemented |
-| PostgreSQL and RabbitMQ providers | Not started |
+| PostgreSQL provider with data reset | Implemented |
+| RabbitMQ provider | Not started |
 | Event assertions and xUnit adapter | Not started |
 
 ## What works today
@@ -30,7 +31,7 @@ var database = environment.GetResource<MyDatabaseResource>();
 
 ## Build and test
 
-Requires the .NET 10 SDK.
+Requires the .NET 10 SDK. The container tests also need Docker; skip them with `dotnet test --filter-not-trait "Category=Docker" --ignore-exit-code 8`.
 
 ```sh
 dotnet build
@@ -39,6 +40,7 @@ dotnet test
 
 ## Documentation
 
+- [PostgreSQL provider](docs/providers/postgresql.md)
 - [Implementation plan](docs/architecture/implementation-plan.md)
 - [Architecture decisions](docs/architecture/decisions/)
 

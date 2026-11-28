@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.Engine/Dotnetstore.IntegrationFlow.Engine.csproj" />
+    <ProjectReference Include="../../src/Dotnetstore.IntegrationFlow.PostgreSql/Dotnetstore.IntegrationFlow.PostgreSql.csproj" />
+  </ItemGroup>
+
+</Project>
