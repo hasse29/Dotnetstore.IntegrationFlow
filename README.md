@@ -9,7 +9,7 @@ Integration testing for distributed .NET applications. Test the entire flow, not
 | Core contracts | Implemented |
 | Engine: dependency graph, parallel startup, readiness, cleanup | Implemented |
 | PostgreSQL provider with data reset | Implemented |
-| RabbitMQ provider | Not started |
+| RabbitMQ provider: publishing and message observation | Implemented |
 | Event assertions and xUnit adapter | Not started |
 
 ## What works today
@@ -41,6 +41,7 @@ dotnet test
 ## Documentation
 
 - [PostgreSQL provider](docs/providers/postgresql.md)
+- [RabbitMQ provider](docs/providers/rabbitmq.md)
 - [Implementation plan](docs/architecture/implementation-plan.md)
 - [Architecture decisions](docs/architecture/decisions/)
 
