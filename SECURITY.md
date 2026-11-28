@@ -12,4 +12,6 @@ Only the latest release receives fixes.
 
 ## Scope
 
+The MassTransit adapter uses MassTransit v8, whose maintainers stop supporting it after December 31, 2026. Vulnerabilities in MassTransit itself cannot be fixed here.
+
 IntegrationFlow is a testing library. Its containers use well-known default passwords and are meant for disposable test environments. Do not expose them to untrusted networks or use them for real data.
