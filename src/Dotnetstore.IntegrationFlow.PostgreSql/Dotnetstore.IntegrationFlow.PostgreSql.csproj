@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>PostgreSQL provider for Dotnetstore.IntegrationFlow, based on Testcontainers and Respawn.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Respawn" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Dotnetstore.IntegrationFlow.Core/Dotnetstore.IntegrationFlow.Core.csproj" />
+  </ItemGroup>
+
+</Project>

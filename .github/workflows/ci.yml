@@ -21,4 +21,8 @@ jobs:
         with:
           global-json-file: global.json
       - run: dotnet build --configuration Release
-      - run: dotnet test --configuration Release --no-build
+      - if: runner.os == 'Linux'
+        run: dotnet test --configuration Release --no-build
+      # Windows runners cannot run Linux containers. Exit code 8 means a project had no tests left.
+      - if: runner.os == 'Windows'
+        run: dotnet test --configuration Release --no-build --filter-not-trait "Category=Docker" --ignore-exit-code 8
