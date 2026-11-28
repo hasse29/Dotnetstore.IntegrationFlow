@@ -43,6 +43,9 @@ public sealed record ObservedMessage
     /// <summary>Why handling the message failed, in logs that record failures.</summary>
     public Exception? Failure { get; init; }
 
-    /// <summary>Why <see cref="Payload"/> could not be produced, if that was attempted.</summary>
+    /// <summary>
+    /// Why <see cref="Payload"/> could not be produced, if that was attempted. Assertion failures
+    /// print the message of an <see cref="IntegrationFlowException"/>, so it must not quote the body.
+    /// </summary>
     public Exception? PayloadError { get; init; }
 }

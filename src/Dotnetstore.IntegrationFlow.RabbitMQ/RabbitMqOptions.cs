@@ -34,8 +34,13 @@ public sealed class RabbitMqOptions
     /// </summary>
     public bool EnableManagementPlugin { get; set; }
 
-    /// <summary>How message bodies are serialized. Default: <see cref="JsonSerializerOptions.Web"/>.</summary>
-    public JsonSerializerOptions SerializerOptions { get; set; } = JsonSerializerOptions.Web;
+    /// <summary>
+    /// How message bodies are serialized. Default: <see cref="JsonSerializerOptions.Web"/> with
+    /// <see cref="JsonSerializerOptions.RespectRequiredConstructorParameters"/>, so that a body lacking
+    /// a constructor parameter is reported instead of being read with a default value.
+    /// </summary>
+    public JsonSerializerOptions SerializerOptions { get; set; } =
+        new(JsonSerializerOptions.Web) { RespectRequiredConstructorParameters = true };
 
     /// <summary>How readiness is polled after the container has started.</summary>
     public ReadinessOptions Readiness { get; set; } = ReadinessOptions.Default;

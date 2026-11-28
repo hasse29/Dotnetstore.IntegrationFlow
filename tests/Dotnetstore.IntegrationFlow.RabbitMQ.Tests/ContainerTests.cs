@@ -176,6 +176,28 @@ public sealed class RabbitMqMessagingTests(RabbitMqFixture fixture) : IClassFixt
     }
 
     [Fact]
+    public async Task A_MassTransit_envelope_is_not_read_as_the_message()
+    {
+        await using var observer = await ObserveOrdersAsync();
+
+        // As MassTransit labels it on the wire.
+        var factory = new ConnectionFactory { Uri = new Uri(fixture.Rabbit.ConnectionString) };
+        await using var connection = await factory.CreateConnectionAsync(Token);
+        await using var channel = await connection.CreateChannelAsync(cancellationToken: Token);
+        await channel.BasicPublishAsync(
+            _exchange,
+            "order.created",
+            mandatory: true,
+            new BasicProperties { ContentType = "application/vnd.masstransit+json" },
+            """{"messageId":"1","message":{"orderId":42}}"""u8.ToArray(),
+            Token);
+
+        var message = Assert.Single(await Observed.TakeAsync(observer, 1));
+        Assert.Null(message.Payload);
+        Assert.IsType<RabbitMqMessagingException>(message.PayloadError);
+    }
+
+    [Fact]
     public async Task Publishing_with_no_queue_fails_unless_routing_is_not_required()
     {
         var error = await Assert.ThrowsAsync<RabbitMqMessagingException>(
