@@ -1,3 +1,1 @@
 #nullable enable
-Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.Attempts.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
-Dotnetstore.IntegrationFlow.MassTransit.MassTransitObserver.OutboxDelivered.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
