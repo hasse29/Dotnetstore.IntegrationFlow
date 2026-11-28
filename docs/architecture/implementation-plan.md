@@ -1,6 +1,6 @@
 # IntegrationFlow implementation plan
 
-**Status:** Approved 2026-11-28. M0–M5 are implemented. Decisions are recorded in [decisions/](decisions/).
+**Status:** Approved 2026-11-28. M0–M6 are implemented; nothing is published yet. Decisions are recorded in [decisions/](decisions/).
 **Date:** 2026-11-28
 
 ## 0. Repository inspection (before M0)
@@ -29,7 +29,7 @@ The overall shape (Core, Engine, independent providers) is sound. These points n
 | D5 | Resources report their own `State` | Every provider would need a correct state machine. | The Engine is the only writer. Resources read state from the context they are created with. |
 | D6 | §9.4, §9.5: wait for a message after the fact | A queue bound after publishing never sees the message. The tests would be flaky or always time out. | Observation is opened **before** the action under test (§9 below). |
 | D7 | §9.5 and §11 use `ShouldReceive`/`WithTimeout` and `ShouldContain`/`Within` | Two vocabularies for one operation. | `ShouldContain` and `Within` everywhere. |
-| D8 | §13: diagnostics live in an optional package | The Engine cannot emit telemetry through a package it does not reference. | `ILogger`, `ActivitySource` and `Meter` are emitted by the Engine. `IntegrationFlow.Diagnostics` only adds OpenTelemetry wiring. |
+| D8 | §13: diagnostics live in an optional package | The Engine cannot emit telemetry through a package it does not reference. | `ILogger`, `ActivitySource` and `Meter` are emitted by the Engine. No separate diagnostics package: see [ADR 0014](decisions/0014-no-diagnostics-package.md). |
 | D9 | §12: inject `IIntegrationEnvironment` into test constructors | xUnit injects fixture types, not arbitrary services. | A fixture base class that exposes `Environment`. |
 
 ### Risks and constraints

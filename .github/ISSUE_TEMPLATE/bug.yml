@@ -1,0 +1,21 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How to reproduce it
+      description: The smallest code that shows the problem. Remove secrets and connection strings.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Environment
+      description: Package versions, .NET version, operating system and Docker version.
+    validations:
+      required: true

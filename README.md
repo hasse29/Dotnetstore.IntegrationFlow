@@ -6,6 +6,18 @@ Start real infrastructure, observe messages and wait for results, without sleeps
 
 **Status: early development. Nothing is published to NuGet yet.**
 
+## Installation
+
+Until the first release, reference the projects under `src/`. The packages will be installed like this:
+
+```sh
+dotnet add package Dotnetstore.IntegrationFlow.Testing.Xunit
+dotnet add package Dotnetstore.IntegrationFlow.PostgreSql
+dotnet add package Dotnetstore.IntegrationFlow.RabbitMQ
+```
+
+The first one brings the engine and the assertions with it. Without it, add `Dotnetstore.IntegrationFlow.Engine`.
+
 ## Example
 
 ```csharp
@@ -40,7 +52,7 @@ await observer.ShouldContain<OrderCreated>()
 | `Testing` | Event assertions and eventual assertions |
 | `Testing.Xunit` | xUnit v3 fixture |
 
-Project names start with `Dotnetstore.IntegrationFlow.`. Not included yet: MassTransit, SQL Server, tracing and metrics.
+Project names start with `Dotnetstore.IntegrationFlow.`. Not included yet: MassTransit and SQL Server.
 
 ## Build and test
 
@@ -59,8 +71,14 @@ Without Docker: `dotnet test --filter-not-trait "Category=Docker" --ignore-exit-
 - [PostgreSQL](docs/providers/postgresql.md)
 - [RabbitMQ](docs/providers/rabbitmq.md)
 - [Writing a resource](docs/providers/writing-a-resource.md)
+- [Environment lifecycle](docs/concepts/lifecycle.md)
+- [Diagnostics](docs/concepts/diagnostics.md)
 - [Sample application](samples/OrderWorkflow)
 - [Implementation plan](docs/architecture/implementation-plan.md) and [decisions](docs/architecture/decisions/)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities as described in [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

@@ -101,6 +101,7 @@ public sealed class EventAssertion<T>
         }
 
         var window = _window ?? DefaultTimeout;
+        using var telemetry = AssertionTelemetry.Start("event", typeof(T).Name);
         var ended = await ReadAsync(window, cancellationToken).ConfigureAwait(false);
 
         // Judged on the full log, so that nothing recorded is skipped when the window closes.
@@ -113,7 +114,13 @@ public sealed class EventAssertion<T>
             throw Failure(window, matches.Length, observed, "Observation ended before the window had passed.");
         }
 
-        return satisfied ? matches : throw Failure(window, matches.Length, observed, note: null);
+        if (!satisfied)
+        {
+            throw Failure(window, matches.Length, observed, note: null);
+        }
+
+        telemetry.Passed();
+        return matches;
     }
 
     // Reads until the verdict cannot change or the window closes. Returns true if the log ended first.

@@ -13,4 +13,8 @@
     <ProjectReference Include="../Dotnetstore.IntegrationFlow.Core/Dotnetstore.IntegrationFlow.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Dotnetstore.IntegrationFlow.Engine.Tests" />
+  </ItemGroup>
+
 </Project>

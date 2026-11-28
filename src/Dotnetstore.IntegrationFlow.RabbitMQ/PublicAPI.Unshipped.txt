@@ -1,0 +1,60 @@
+#nullable enable
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqMessaging
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqMessaging.BindQueueAsync(string! queue, string! exchange, string! routingKey, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqMessaging.DeclareExchangeAsync(string! exchange, string! type = "topic", bool durable = true, bool autoDelete = false, System.Collections.Generic.IDictionary<string!, object?>? arguments = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqMessaging.DeclareQueueAsync(string! queue, bool durable = true, System.Collections.Generic.IDictionary<string!, object?>? arguments = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqMessaging.ObserveAsync(System.Action<Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObservationBuilder!>! configure, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObserver!>!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqMessaging.PublishAsync<T>(T message, System.Action<Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions!>! configure, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqMessaging.PublishAsync<T>(T message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqMessagingException
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqMessagingException.RabbitMqMessagingException(string! message, System.Exception? innerException = null) -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObservationBuilder
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObservationBuilder.Bind(string! exchange, string! routingKey) -> Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObservationBuilder!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObservationBuilder.Bind<T>() -> Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObservationBuilder!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObservationBuilder.Bind<T>(string! exchange, string! routingKey) -> Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObservationBuilder!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObserver
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObserver.DisposeAsync() -> System.Threading.Tasks.ValueTask
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObserver.Messages.get -> System.Collections.Generic.IReadOnlyList<Dotnetstore.IntegrationFlow.Messaging.ObservedMessage!>!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqObserver.ReadAllAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<Dotnetstore.IntegrationFlow.Messaging.ObservedMessage!>!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.EnableManagementPlugin.get -> bool
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.EnableManagementPlugin.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.Image.get -> string?
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.Image.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.Map<T>(string! exchange, string! routingKey) -> Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.Password.get -> string!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.Password.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.RabbitMqOptions() -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.Readiness.get -> Dotnetstore.IntegrationFlow.Providers.ReadinessOptions!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.Readiness.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.SerializerOptions.get -> System.Text.Json.JsonSerializerOptions!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.SerializerOptions.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.Username.get -> string!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.Username.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.VirtualHost.get -> string!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions.VirtualHost.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.CausationId.get -> string?
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.CausationId.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.CorrelationId.get -> string?
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.CorrelationId.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.Exchange.get -> string?
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.Exchange.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.Headers.get -> System.Collections.Generic.IDictionary<string!, object?>!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.MessageId.get -> string?
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.MessageId.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.RabbitMqPublishOptions() -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.RequireRouting.get -> bool
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.RequireRouting.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.RoutingKey.get -> string?
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqPublishOptions.RoutingKey.set -> void
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqResource
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqResource.ConnectionString.get -> string!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqResource.ManagementUri.get -> System.Uri?
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqResource.Messages.get -> Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqMessaging!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqResource.Name.get -> string!
+Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqResource.State.get -> Dotnetstore.IntegrationFlow.ResourceState
+Dotnetstore.IntegrationFlow.RabbitMqBuilderExtensions
+const Dotnetstore.IntegrationFlow.RabbitMqBuilderExtensions.DefaultRabbitMqName = "rabbitmq" -> string!
+static Dotnetstore.IntegrationFlow.RabbitMqBuilderExtensions.WithRabbitMq(this Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder! builder, System.Action<Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions!>? configure = null) -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!
+static Dotnetstore.IntegrationFlow.RabbitMqBuilderExtensions.WithRabbitMq(this Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder! builder, string! name, System.Action<Dotnetstore.IntegrationFlow.RabbitMQ.RabbitMqOptions!>? configure = null) -> Dotnetstore.IntegrationFlow.IIntegrationEnvironmentBuilder!
