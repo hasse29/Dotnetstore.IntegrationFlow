@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org). Below 1.0, a minor version may change the public API.
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-11-28)
 
 - New package `Dotnetstore.IntegrationFlow.MassTransit` for MassTransit v8.
 - `ObservedMessage` has `ConsumerName` and `Failure`.

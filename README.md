@@ -18,6 +18,8 @@ dotnet add package Dotnetstore.IntegrationFlow.RabbitMQ
 
 The first one brings the engine and the assertions with it. Without it, add `Dotnetstore.IntegrationFlow.Engine`.
 
+To observe a MassTransit v8 application, also add `Dotnetstore.IntegrationFlow.MassTransit` (see [MassTransit](docs/providers/masstransit.md)).
+
 ## Example
 
 ```csharp
