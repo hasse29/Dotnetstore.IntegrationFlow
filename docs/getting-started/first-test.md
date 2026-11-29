@@ -114,6 +114,17 @@ Assertions run against anything an observer records.
 
 `Eventually.That(check)` repeats `check` until it returns `true`. An exception counts as "not yet", and the last one is reported on timeout. The check must not change anything.
 
+To have the failure say what was there instead, give the value and what is expected of it separately:
+
+```csharp
+await Eventually
+    .That(token => CountOrdersAsync(token), count => count == 0)
+    .VerifyAsync(cancellationToken);
+// Waited 00:00:10 for the condition to become true, checking 96 time(s). The last value was 2.
+```
+
+The value is printed in test output, so observe a count or a status rather than personal data. A lazy sequence is not read again for the message; return a list, for example with `ToList()`, to see its items.
+
 ## Checking that nothing changes
 
 `Consistently.That(check)` is for the opposite: something that must **not** happen, such as rows that a refused request leaves in place.

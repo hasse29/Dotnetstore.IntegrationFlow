@@ -58,4 +58,4 @@ Resource activities carry `integrationflow.resource.name`. Failures set the erro
 
 Traces and metrics never include exception messages, connection strings, message bodies or the descriptions you give assertions. Logs from the environment and the containers can include exception messages, so treat them as you treat other test output.
 
-`integrationflow.observation` is `broker` for the RabbitMQ observer, and `published`, `consumed`, `faulted`, `attempt` or `outbox` for the MassTransit logs. Names of exchanges and queues are not recorded.
+`integrationflow.observation` is `broker` for the RabbitMQ observer, and `published`, `consumed`, `faulted`, `attempt` or `outbox` for the MassTransit logs, and `sent`, `handled` or `failed` for the Wolverine logs. Names of exchanges and queues are not recorded.

@@ -69,6 +69,7 @@ Deferred: SqlServer, MassTransit, Http, Aspire, Diagnostics, benchmarks.
 | PostgreSql | Core | Testcontainers.PostgreSql, Npgsql, Respawn |
 | SqlServer | Core | Testcontainers.MsSql, Microsoft.Data.SqlClient, Respawn |
 | MassTransit | Core | MassTransit (v8) |
+| Wolverine | Core | WolverineFx (6) |
 | RabbitMQ | Core | Testcontainers.RabbitMq, RabbitMQ.Client |
 
 Each test project references the project it tests. EndToEnd references the sample, both providers and Testing.Xunit. Architecture tests enforce this table.

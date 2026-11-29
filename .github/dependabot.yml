@@ -16,6 +16,9 @@ updates:
       # v9 is commercial; see ADR 0016.
       - dependency-name: MassTransit*
         update-types: [version-update:semver-major]
+      # A major version of Wolverine is taken deliberately.
+      - dependency-name: WolverineFx*
+        update-types: [version-update:semver-major]
       - dependency-name: Npgsql
         update-types: [version-update:semver-major]
       # Kept at the major version EF Core uses, so that applications are not forced to upgrade.
