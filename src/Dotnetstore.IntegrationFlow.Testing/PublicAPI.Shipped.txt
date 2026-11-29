@@ -41,3 +41,5 @@ Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion.WithTimeProvider(Syste
 Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertionException
 Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertionException.ConsistentlyAssertionException(string! message, System.Exception? innerException = null) -> void
 static Dotnetstore.IntegrationFlow.Testing.Consistently.That(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<bool>!>! condition) -> Dotnetstore.IntegrationFlow.Testing.ConsistentlyAssertion!
+static Dotnetstore.IntegrationFlow.Testing.Eventually.That<T>(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<T>!>! observe, System.Func<T, bool>! isExpected) -> Dotnetstore.IntegrationFlow.Testing.EventuallyAssertion!
+Dotnetstore.IntegrationFlow.Testing.EventAssertion<T>.IgnoringUnreadableMessages() -> Dotnetstore.IntegrationFlow.Testing.EventAssertion<T>!
