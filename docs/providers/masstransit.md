@@ -50,7 +50,7 @@ Dispose the observer after the application. The complete version is in the [test
 |---|---|
 | `Published` | The bus published the message, including the `Fault<T>` events MassTransit publishes itself |
 | `Consumed` | One consumer finished successfully; two consumers give two entries |
-| `Faulted` | Handling failed after any retries, or the message could not be read |
+| `Faulted` | Handling failed after any retries, or the message could not be read. In the second case there is no `Payload`, only a `PayloadError` |
 | `Attempts` | A consumer ran once, whether or not it threw; retries and redeliveries each give an entry |
 | `OutboxDelivered` | The Entity Framework outbox handed a message to the transport |
 

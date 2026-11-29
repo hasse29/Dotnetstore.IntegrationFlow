@@ -248,6 +248,72 @@ public class EventAssertionTests
         Assert.Contains("Observation ended", error.Message, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    public async Task An_unreadable_message_prevents_an_exact_count(int matches)
+    {
+        _log.AddUnreadable(new IntegrationFlowException("no fit"));
+
+        for (var id = 0; id < matches; id++)
+        {
+            _log.Add(new Created(id));
+        }
+
+        var verify = Contain().Exactly(matches).VerifyAsync(Token);
+        _time.Advance(Window);
+
+        var error = await Assert.ThrowsAsync<EventAssertionException>(() => verify);
+        Assert.Contains("1 message(s) could not be read", error.Message, StringComparison.Ordinal);
+        Assert.Contains("no fit", error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Unreadable_messages_can_be_ignored_or_ruled_out()
+    {
+        _log.AddUnreadable(new IntegrationFlowException("no fit"));
+        EventAssertion<Created> Absent() => _log.ShouldNotContain<Created>().Within(Window).WithTimeProvider(_time);
+
+        var ignoring = Absent().IgnoringUnreadableMessages().VerifyAsync(Token);
+        _time.Advance(Window);
+        Assert.Empty(await ignoring);
+
+        // The unreadable message has no correlation ID and is from 'events'.
+        var byCorrelation = Absent().WithCorrelationId("mine").VerifyAsync(Token);
+        _time.Advance(Window);
+        Assert.Empty(await byCorrelation);
+
+        var bySource = Absent().WhereMessage(message => message.Source == "elsewhere").VerifyAsync(Token);
+        _time.Advance(Window);
+        Assert.Empty(await bySource);
+    }
+
+    [Fact]
+    public async Task A_condition_that_needs_the_payload_does_not_rule_out_an_unreadable_message()
+    {
+        _log.AddUnreadable(new IntegrationFlowException("no fit"));
+
+        var verify = _log.ShouldNotContain<Created>()
+            .WhereMessage(message => ((Created)message.Payload!).Id == 1)
+            .Within(Window)
+            .WithTimeProvider(_time)
+            .VerifyAsync(Token);
+        _time.Advance(Window);
+
+        await Assert.ThrowsAsync<EventAssertionException>(() => verify);
+    }
+
+    [Fact]
+    public async Task A_message_that_was_not_meant_to_be_read_does_not_count_against_absence()
+    {
+        _log.Add(null);
+
+        var verify = _log.ShouldNotContain<Created>().Within(Window).WithTimeProvider(_time).VerifyAsync(Token);
+        _time.Advance(Window);
+
+        Assert.Empty(await verify);
+    }
+
     [Fact]
     public async Task A_broken_observation_is_not_reported_as_absence()
     {

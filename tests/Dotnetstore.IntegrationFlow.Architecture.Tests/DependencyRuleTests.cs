@@ -25,7 +25,11 @@ public class DependencyRuleTests
     public void Every_source_project_has_a_rule() =>
         Assert.Equal(
             Allowed.Keys.Order(),
-            Directory.GetDirectories(SourceRoot()).Select(path => Path.GetFileName(path)![Prefix.Length..]).Order());
+            // Only folders with a project: switching branches can leave bin and obj behind.
+            Directory.GetDirectories(SourceRoot())
+                .Where(path => Directory.EnumerateFiles(path, "*.csproj").Any())
+                .Select(path => Path.GetFileName(path)![Prefix.Length..])
+                .Order());
 
     [Theory]
     [InlineData("Core")]

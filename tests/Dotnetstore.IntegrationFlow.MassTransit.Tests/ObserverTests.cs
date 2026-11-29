@@ -1,7 +1,9 @@
+using System.Net.Mime;
 using System.Text;
 using Dotnetstore.IntegrationFlow.Messaging;
 using Dotnetstore.IntegrationFlow.Testing;
 using MassTransit;
+using MassTransit.Serialization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -131,6 +133,24 @@ public sealed class ObserverTests : IAsyncLifetime
         Assert.DoesNotContain(
             _observer.Consumed.Messages,
             message => message.ConsumerName == typeof(RetriedConsumer).FullName);
+    }
+
+    [Fact]
+    public async Task A_message_that_cannot_be_read_is_not_taken_to_be_absent()
+    {
+        var endpoint = await Bus.GetSendEndpoint(new Uri("queue:Other"));
+        await endpoint.Send(
+            new Command(6),
+            context => context.Serializer = new CopyBodySerializer(
+                new ContentType("application/vnd.masstransit+json"), new StringMessageBody("not json")),
+            Token);
+        await _observer.Faulted.ReadAllAsync(Token).FirstAsync(Token);
+
+        var failure = Assert.Single(_observer.Faulted.Messages);
+        Assert.Null(failure.Payload);
+        Assert.NotNull(failure.PayloadError);
+        await Assert.ThrowsAsync<EventAssertionException>(
+            () => _observer.Faulted.ShouldNotContain<Command>().Within(TimeSpan.FromSeconds(1)).VerifyAsync(Token));
     }
 
     [Fact]

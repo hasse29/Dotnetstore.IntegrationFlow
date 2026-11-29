@@ -76,6 +76,31 @@ public sealed class RabbitMqMessagingTests(RabbitMqFixture fixture) : IClassFixt
         Messages.ObserveAsync(o => o.Bind<OrderCreated>(_exchange, "order.created"), Token);
 
     [Fact]
+    public async Task A_message_through_an_exchange_to_exchange_binding_is_deserialized()
+    {
+        var upstream = $"upstream-{Guid.NewGuid():N}";
+        await Messages.DeclareExchangeAsync(upstream, cancellationToken: Token);
+        var factory = new ConnectionFactory { Uri = new Uri(fixture.Rabbit.ConnectionString) };
+        await using var connection = await factory.CreateConnectionAsync(Token);
+        await using var channel = await connection.CreateChannelAsync(cancellationToken: Token);
+        await channel.ExchangeBindAsync(_exchange, upstream, "#", cancellationToken: Token);
+        await using var observer = await ObserveOrdersAsync();
+
+        await Messages.PublishAsync(
+            new OrderCreated(5),
+            options =>
+            {
+                options.Exchange = upstream;
+                options.RoutingKey = "order.created";
+            },
+            Token);
+
+        var message = Assert.Single(await Observed.TakeAsync(observer, 1));
+        Assert.Equal(new OrderCreated(5), message.Payload);
+        Assert.Equal(upstream, message.Source);
+    }
+
+    [Fact]
     public async Task Observes_a_published_message_with_its_metadata()
     {
         await using var observer = await ObserveOrdersAsync();

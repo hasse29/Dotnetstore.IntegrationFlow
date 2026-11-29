@@ -51,6 +51,33 @@ public class ObserverBindingTests
     }
 
     [Fact]
+    public void An_untyped_binding_keeps_its_messages_from_another_binding_type()
+    {
+        ObserverBinding[] bindings = [new("events", "created", typeof(int)), new("events", "#", null)];
+
+        Assert.Equal((null, null), ObserverBinding.ResolvePayloadType(bindings, "events", "cancelled"));
+        Assert.Equal((typeof(int), null), ObserverBinding.ResolvePayloadType(bindings, "events", "created"));
+    }
+
+    [Fact]
+    public void A_message_from_an_unbound_exchange_is_typed_by_its_routing_key()
+    {
+        // It came through an exchange-to-exchange binding.
+        ObserverBinding[] bindings = [new("events", "a", typeof(int)), new("other", "b", typeof(string))];
+
+        Assert.Equal((typeof(string), null), ObserverBinding.ResolvePayloadType(bindings, "upstream", "b"));
+        Assert.NotNull(ObserverBinding.ResolvePayloadType(bindings, "upstream", "c").Problem);
+    }
+
+    [Fact]
+    public void A_key_that_only_another_exchange_binds_is_not_guessed()
+    {
+        ObserverBinding[] bindings = [new("upstream", "a", typeof(int)), new("events", "b", typeof(string))];
+
+        Assert.NotNull(ObserverBinding.ResolvePayloadType(bindings, "upstream", "b").Problem);
+    }
+
+    [Fact]
     public void Untyped_bindings_produce_no_type()
     {
         var resolved = ObserverBinding.ResolvePayloadType([new("events", "#", null)], "events", "a");

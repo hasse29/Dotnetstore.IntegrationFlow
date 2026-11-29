@@ -34,7 +34,7 @@ Work on a branch and keep a pull request to one subject. CI must pass.
 
 1. Move the entries in each `PublicAPI.Unshipped.txt` to `PublicAPI.Shipped.txt`, and update `CHANGELOG.md`.
 2. Merge, then publish a GitHub release with a tag such as `v0.1.0`. The tag sets the version.
-3. The release workflow builds, tests, packs and pushes to NuGet.
+3. The release workflow builds, tests and packs. A second job, in the `nuget` environment, pushes the packages to NuGet.
 
 Publishing relies on this setup, which is in place for this repository and is needed again for a fork or a renamed workflow:
 

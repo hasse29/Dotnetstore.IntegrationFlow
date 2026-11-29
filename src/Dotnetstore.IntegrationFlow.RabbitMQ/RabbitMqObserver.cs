@@ -125,7 +125,7 @@ public sealed class RabbitMqObserver : IMessageLog, IAsyncDisposable
 
         var (type, problem) = ObserverBinding.ResolvePayloadType(_bindings, delivery.Exchange, delivery.RoutingKey);
         object? payload = null;
-        Exception? error = problem is null ? null : new InvalidOperationException(problem);
+        Exception? error = problem is null ? null : new RabbitMqMessagingException(problem);
 
         if (type is not null)
         {

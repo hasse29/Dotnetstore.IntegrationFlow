@@ -31,7 +31,7 @@ internal sealed class RecordingResource(ResourceContext context, Journal journal
     }
 }
 
-internal sealed class RecordingFixture(bool failOnStarted = false) : IntegrationEnvironmentFixture
+internal sealed class RecordingFixture(bool failOnStarted = false, bool failOnStopping = false) : IntegrationEnvironmentFixture
 {
     public Journal Journal { get; } = new();
 
@@ -47,7 +47,7 @@ internal sealed class RecordingFixture(bool failOnStarted = false) : Integration
     protected override ValueTask OnStoppingAsync()
     {
         Journal.Entries.Add($"stopping:{Environment.State}");
-        return ValueTask.CompletedTask;
+        return failOnStopping ? throw new InvalidOperationException("nothing to flush") : ValueTask.CompletedTask;
     }
 }
 
@@ -64,6 +64,17 @@ public class FixtureTests
         await fixture.DisposeAsync();
 
         Assert.Equal(["start", "started:Running", "stopping:Running", "stop"], fixture.Journal.Entries);
+    }
+
+    [Fact]
+    public async Task A_failing_cleanup_does_not_hide_why_initialization_failed()
+    {
+        var fixture = new RecordingFixture(failOnStarted: true, failOnStopping: true);
+
+        var error = await Assert.ThrowsAsync<AggregateException>(async () => await fixture.InitializeAsync());
+
+        Assert.Equal(["migration failed", "nothing to flush"], error.InnerExceptions.Select(inner => inner.Message));
+        Assert.Equal("stop", fixture.Journal.Entries[^1]);
     }
 
     [Fact]

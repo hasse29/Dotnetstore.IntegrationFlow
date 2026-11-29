@@ -96,7 +96,7 @@ Observers share a broker, so filter by correlation ID when tests run in parallel
 
 ## Message types
 
-Bodies are read as JSON. When one observer binds several types to the same exchange, the routing key decides which type to use. If that is not possible, `Payload` is null and `PayloadError` says why. A body that cannot be read is recorded the same way, and observation continues.
+Bodies are read as JSON. When one observer has several bindings on the same exchange, the routing key decides which type to use, matched as a topic exchange would. A message that matches only an untyped binding is not deserialized. If no binding on the exchange matches the key, as with a fanout or headers exchange, the one type bound there is used. A message that arrived through an exchange-to-exchange binding carries the name of the exchange it was published to, so its type is decided by the routing key across all bindings. If the type cannot be decided, `Payload` is null and `PayloadError` says why. A body that cannot be read is recorded the same way, and observation continues.
 
 **A body that does not fit is an error, within limits.** A body lacking a constructor parameter of the type is reported, which covers records. Two cases are still accepted:
 

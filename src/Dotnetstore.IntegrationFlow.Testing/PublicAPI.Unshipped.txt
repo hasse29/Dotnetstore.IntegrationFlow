@@ -1,2 +1,3 @@
 #nullable enable
 static Dotnetstore.IntegrationFlow.Testing.Eventually.That<T>(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<T>!>! observe, System.Func<T, bool>! isExpected) -> Dotnetstore.IntegrationFlow.Testing.EventuallyAssertion!
+Dotnetstore.IntegrationFlow.Testing.EventAssertion<T>.IgnoringUnreadableMessages() -> Dotnetstore.IntegrationFlow.Testing.EventAssertion<T>!
