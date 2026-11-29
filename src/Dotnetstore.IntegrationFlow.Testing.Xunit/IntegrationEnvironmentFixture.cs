@@ -27,10 +27,21 @@ public abstract class IntegrationEnvironmentFixture : IAsyncLifetime
         {
             await OnStartedAsync(cancellationToken).ConfigureAwait(false);
         }
-        catch
+        catch (Exception failure)
         {
             // Not left to xUnit, so that nothing leaks when initialization fails half-way.
-            await DisposeAsync().ConfigureAwait(false);
+            try
+            {
+                await DisposeAsync().ConfigureAwait(false);
+            }
+#pragma warning disable CA1031 // Reported together with the failure that caused the cleanup.
+            catch (Exception cleanupFailure)
+#pragma warning restore CA1031
+            {
+                throw new AggregateException(
+                    "The fixture failed to initialize, and cleaning up failed too.", failure, cleanupFailure);
+            }
+
             throw;
         }
     }

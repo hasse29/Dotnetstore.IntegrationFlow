@@ -12,7 +12,9 @@ public sealed class EventAssertion<T>
     private static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(10);
 
     private readonly IMessageLog _log;
-    private readonly List<Func<ObservedMessage, T, bool>> _conditions = [];
+    private readonly List<Func<T, bool>> _conditions = [];
+    private readonly List<Func<ObservedMessage, bool>> _messageConditions = [];
+    private bool _ignoreUnreadable;
     private int _expected = 1;
     private bool _exact;
     private string? _correlationId;
@@ -30,7 +32,7 @@ public sealed class EventAssertion<T>
     public EventAssertion<T> Where(Func<T, bool> condition)
     {
         ArgumentNullException.ThrowIfNull(condition);
-        _conditions.Add((_, payload) => condition(payload));
+        _conditions.Add(condition);
         return this;
     }
 
@@ -38,7 +40,7 @@ public sealed class EventAssertion<T>
     public EventAssertion<T> WhereMessage(Func<ObservedMessage, bool> condition)
     {
         ArgumentNullException.ThrowIfNull(condition);
-        _conditions.Add((message, _) => condition(message));
+        _messageConditions.Add(condition);
         return this;
     }
 
@@ -47,6 +49,21 @@ public sealed class EventAssertion<T>
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(correlationId);
         _correlationId = correlationId;
+        return this;
+    }
+
+    /// <summary>
+    /// Lets <see cref="Exactly"/> and absence assertions pass although the log has messages that could
+    /// not be read. Use it when those messages cannot be the ones counted.
+    /// </summary>
+    /// <remarks>
+    /// Such a message has a <see cref="ObservedMessage.PayloadError"/>, and its type and content are
+    /// unknown. <see cref="WithCorrelationId"/> and <see cref="WhereMessage"/> already leave out the
+    /// ones they do not match.
+    /// </remarks>
+    public EventAssertion<T> IgnoringUnreadableMessages()
+    {
+        _ignoreUnreadable = true;
         return this;
     }
 
@@ -119,6 +136,17 @@ public sealed class EventAssertion<T>
             throw Failure(window, matches.Length, observed, note: null);
         }
 
+        // A count is only exact if no message that could not be read might belong to it.
+        if (_exact && !_ignoreUnreadable && observed.Count(MayBeAMatch) is var unreadable and > 0)
+        {
+            throw Failure(
+                window,
+                matches.Length,
+                observed,
+                $"{unreadable} message(s) could not be read, so they may be matches. " +
+                $"If they cannot be, call {nameof(IgnoringUnreadableMessages)}().");
+        }
+
         telemetry.Passed();
         return matches;
     }
@@ -158,8 +186,31 @@ public sealed class EventAssertion<T>
 
     private bool Matches(ObservedMessage message) =>
         message.Payload is T payload
-        && (_correlationId is null || message.CorrelationId == _correlationId)
-        && _conditions.TrueForAll(condition => condition(message, payload));
+        && MatchesMetadata(message)
+        && _conditions.TrueForAll(condition => condition(payload));
+
+    private bool MatchesMetadata(ObservedMessage message) =>
+        (_correlationId is null || message.CorrelationId == _correlationId)
+        && _messageConditions.TrueForAll(condition => condition(message));
+
+    private bool MayBeAMatch(ObservedMessage message)
+    {
+        if (message.Payload is not null || message.PayloadError is null)
+        {
+            return false;
+        }
+
+        try
+        {
+            return MatchesMetadata(message);
+        }
+#pragma warning disable CA1031 // A condition that needs the payload cannot rule the message out.
+        catch (Exception)
+#pragma warning restore CA1031
+        {
+            return true;
+        }
+    }
 
     private EventAssertionException Failure(
         TimeSpan window,
@@ -189,9 +240,9 @@ public sealed class EventAssertion<T>
             text.AppendLine().Append("Correlation ID: ").Append(_correlationId);
         }
 
-        if (_conditions.Count > 0)
+        if (_conditions.Count + _messageConditions.Count is var conditions and > 0)
         {
-            text.AppendLine().Append("Conditions: ").Append(_conditions.Count);
+            text.AppendLine().Append("Conditions: ").Append(conditions);
         }
 
         MessageDescription.Append(text, observed);

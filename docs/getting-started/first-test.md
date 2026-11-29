@@ -98,7 +98,7 @@ Assertions run against anything an observer records.
 | `ShouldContain<T>()` | One match or more; returns as soon as there is one |
 | `.AtLeast(n)` | `n` matches or more |
 | `.Exactly(n)` | Exactly `n` during the whole window, for example to detect duplicates |
-| `ShouldNotContain<T>()` | No match during the window |
+| `ShouldNotContain<T>()` | No match during the window, and no message that could not be read |
 | `.Where(...)` | Filter on the payload |
 | `.WhereMessage(...)` | Filter on metadata, such as headers |
 | `.WithCorrelationId(id)` | Filter on correlation ID |
@@ -107,6 +107,8 @@ Assertions run against anything an observer records.
 | `WaitForAsync<T>()` | Returns the first match |
 
 - `Exactly` and `ShouldNotContain` require `Within`, and always take that long. They say nothing about what happens afterwards.
+- A message that could not be read has a `PayloadError`, and could be anything. So `Exactly` and `ShouldNotContain` fail when there is one. `WithCorrelationId` and `WhereMessage` leave out those they do not match; `IgnoringUnreadableMessages()` ignores them all.
+- A message that was never meant to be read, such as one from an untyped RabbitMQ binding, has no type. No assertion for a type sees it.
 - `VerifyAsync` returns the matching payloads.
 - A failure lists the observed types, routes and correlation IDs. Bodies are left out because they may be sensitive.
 

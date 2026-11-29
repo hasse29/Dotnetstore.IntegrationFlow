@@ -7,6 +7,15 @@ Versions follow [semantic versioning](https://semver.org). Below 1.0, a minor ve
 - New package `Dotnetstore.IntegrationFlow.Wolverine`: observes the messages Wolverine 6 sends, handles and fails.
 - `Eventually.That(observe, isExpected)` reports the last observed value when it times out.
 
+Fixes for assertions that could pass when they should have failed. A test that now fails may have been passing for the wrong reason:
+
+- **Changed:** `ShouldNotContain` and `Exactly` fail when the log has a message that could not be read, because it may be a match. `WithCorrelationId` and `WhereMessage` leave out the ones they do not match, and `IgnoringUnreadableMessages()` ignores them all.
+- RabbitMQ: a message that matched only an untyped binding could be read as the type of another binding on the same exchange.
+- RabbitMQ: a message that arrived through an exchange-to-exchange binding was not deserialized, and had no `PayloadError`.
+- MassTransit: a `Faulted` entry for a message that never reached a consumer now has a `PayloadError`.
+
+Also fixed: when both `OnStartedAsync` and `OnStoppingAsync` threw, the xUnit fixture reported only the second error. It now throws an `AggregateException` with both.
+
 ## 0.5.0 (2026-11-29)
 
 - **Changed:** reset now keeps the rows of Entity Framework's `__EFMigrationsHistory`, in PostgreSQL and SQL Server. Before, a default reset deleted them and the next migration failed. Remove the name from `ExcludedTables` to get the old behavior.

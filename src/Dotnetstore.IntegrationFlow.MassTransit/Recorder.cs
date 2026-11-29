@@ -134,6 +134,9 @@ internal sealed class Recorder(
             Body = Body(context.GetBody),
             ReceivedAt = TimeProvider.System.GetUtcNow(),
             Failure = exception,
+
+            // Its type is unknown, so no assertion may take it to be absent.
+            PayloadError = new IntegrationFlowException("It failed before reaching a consumer, so it was not read."),
         });
 
         return Task.CompletedTask;
