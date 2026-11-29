@@ -33,12 +33,12 @@ public sealed partial class OrderProcessor(OrderBroker broker, OrderStore orders
             {
                 var message = JsonSerializer.Deserialize<OrderCreated>(delivery.Body.Span, JsonSerializerOptions.Web)!;
                 await orders.MarkProcessedAsync(message.OrderId, delivery.CancellationToken);
-                await channel.BasicAckAsync(delivery.DeliveryTag, multiple: false);
+                await channel.BasicAckAsync(delivery.DeliveryTag, multiple: false, cancellationToken: delivery.CancellationToken);
             }
             catch (Exception exception)
             {
                 LogProcessingFailed(logger, exception);
-                await channel.BasicNackAsync(delivery.DeliveryTag, multiple: false, requeue: false);
+                await channel.BasicNackAsync(delivery.DeliveryTag, multiple: false, requeue: false, cancellationToken: delivery.CancellationToken);
             }
         };
 
