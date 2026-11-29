@@ -17,11 +17,12 @@
     <PackageVersion Include="Respawn" Version="7.0.0" />
     <!-- Pinned: Microsoft.Data.SqlClient 6.1 asks for a version with known vulnerabilities. -->
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
-    <PackageVersion Include="WolverineFx" Version="[6.66.0, 7.0.0)" />
-    <PackageVersion Include="WolverineFx.EntityFrameworkCore" Version="[6.66.0, 7.0.0)" />
-    <PackageVersion Include="WolverineFx.Postgresql" Version="[6.66.0, 7.0.0)" />
-    <PackageVersion Include="WolverineFx.RabbitMQ" Version="[6.66.0, 7.0.0)" />
-    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="[6.66.0, 7.0.0)" />
+    <!-- The lower bound is what consumers must have: raise it only when the adapter needs it. -->
+    <PackageVersion Include="WolverineFx" Version="[6.65.1,7.0.0)" />
+    <PackageVersion Include="WolverineFx.EntityFrameworkCore" Version="[6.65.1,7.0.0)" />
+    <PackageVersion Include="WolverineFx.Postgresql" Version="[6.65.1,7.0.0)" />
+    <PackageVersion Include="WolverineFx.RabbitMQ" Version="[6.65.1,7.0.0)" />
+    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="[6.65.1,7.0.0)" />
     <PackageVersion Include="Testcontainers.MsSql" Version="4.17.0" />
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
     <PackageVersion Include="Testcontainers.RabbitMq" Version="4.17.0" />
