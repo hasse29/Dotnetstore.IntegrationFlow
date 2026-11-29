@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org). Below 1.0, a minor version may change the public API.
 
-## 0.6.0 (unreleased)
+## 0.6.0 (2026-11-29)
 
 - New package `Dotnetstore.IntegrationFlow.Wolverine`: observes the messages Wolverine 6 sends, handles and fails.
 - `Eventually.That(observe, isExpected)` reports the last observed value when it times out.

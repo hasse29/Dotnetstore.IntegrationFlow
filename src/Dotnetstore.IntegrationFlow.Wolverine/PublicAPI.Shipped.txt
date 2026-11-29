@@ -1,1 +1,9 @@
 #nullable enable
+Dotnetstore.IntegrationFlow.Wolverine.WolverineObserver
+Dotnetstore.IntegrationFlow.Wolverine.WolverineObserver.Dispose() -> void
+Dotnetstore.IntegrationFlow.Wolverine.WolverineObserver.Failed.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
+Dotnetstore.IntegrationFlow.Wolverine.WolverineObserver.Handled.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
+Dotnetstore.IntegrationFlow.Wolverine.WolverineObserver.Sent.get -> Dotnetstore.IntegrationFlow.Messaging.IMessageLog!
+Dotnetstore.IntegrationFlow.Wolverine.WolverineObserver.WolverineObserver() -> void
+Dotnetstore.IntegrationFlow.WolverineServiceCollectionExtensions
+static Dotnetstore.IntegrationFlow.WolverineServiceCollectionExtensions.AddWolverineObserver(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Dotnetstore.IntegrationFlow.Wolverine.WolverineObserver! observer) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

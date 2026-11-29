@@ -16,7 +16,7 @@ Updated 2026-11-29. Sections 1–23 below are the **original specification**. Th
 
 ## Released
 
-`0.1.0`–`0.5.0` are on NuGet. All packages share one version.
+`0.1.0`–`0.6.0` are on NuGet. All packages share one version.
 
 | Package (`Dotnetstore.IntegrationFlow.*`) | Provides | References |
 |---|---|---|
@@ -26,7 +26,7 @@ Updated 2026-11-29. Sections 1–23 below are the **original specification**. Th
 | `SqlServer` | SQL Server container and data reset | Core |
 | `RabbitMQ` | RabbitMQ container, publishing, broker observation | Core |
 | `MassTransit` | In-process observation of a MassTransit v8 bus | Core |
-| `Wolverine` | In-process observation of Wolverine 6 (not yet released) | Core |
+| `Wolverine` | In-process observation of Wolverine 6 | Core |
 | `Testing` | Event, ordering, eventual and consistency assertions | Core, Engine |
 | `Testing.Xunit` | xUnit v3 fixture | Testing |
 
