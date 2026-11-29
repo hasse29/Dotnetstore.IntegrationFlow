@@ -13,20 +13,59 @@ public static class Eventually
     public static EventuallyAssertion That(Func<CancellationToken, Task<bool>> condition)
     {
         ArgumentNullException.ThrowIfNull(condition);
-        return new EventuallyAssertion(condition);
+        return new EventuallyAssertion(() => (condition, null));
+    }
+
+    /// <summary>
+    /// Expects the observed value to satisfy <paramref name="isExpected"/>, and reports the last value
+    /// when it does not.
+    /// </summary>
+    /// <param name="observe">
+    /// Reads the current value and must not change anything. An exception counts as "not yet".
+    /// </param>
+    /// <param name="isExpected">Whether the value is the one waited for.</param>
+    /// <remarks>
+    /// The last value appears in the failure message, so observe something that may be shown in test
+    /// output, such as a count or a status rather than personal data.
+    /// </remarks>
+    public static EventuallyAssertion That<T>(Func<CancellationToken, Task<T>> observe, Func<T, bool> isExpected)
+    {
+        ArgumentNullException.ThrowIfNull(observe);
+        ArgumentNullException.ThrowIfNull(isExpected);
+
+        // Called for every verification, so that one cannot report what another observed.
+        return new EventuallyAssertion(() =>
+        {
+            var observed = false;
+            T last = default!;
+
+            return (
+                async token =>
+                {
+                    var value = await observe(token).ConfigureAwait(false);
+                    var expected = isExpected(value);
+
+                    // Described only on failure: describing earlier could consume the value.
+                    (last, observed) = (value, true);
+                    return expected;
+                },
+                () => observed ? ValueDescription.Describe(last) : null);
+        });
     }
 }
 
 /// <summary>Polls a condition until it is true or a timeout passes.</summary>
 public sealed class EventuallyAssertion
 {
-    private readonly Func<CancellationToken, Task<bool>> _condition;
+    private readonly Func<(Func<CancellationToken, Task<bool>> Condition, Func<string?>? DescribeLastValue)> _start;
     private string _description = "the condition to become true";
     private TimeSpan _timeout = TimeSpan.FromSeconds(10);
     private TimeSpan _interval = TimeSpan.FromMilliseconds(100);
     private TimeProvider _timeProvider = TimeProvider.System;
 
-    internal EventuallyAssertion(Func<CancellationToken, Task<bool>> condition) => _condition = condition;
+    internal EventuallyAssertion(
+        Func<(Func<CancellationToken, Task<bool>> Condition, Func<string?>? DescribeLastValue)> start) =>
+        _start = start;
 
     /// <summary>Names what is expected, for the failure message.</summary>
     public EventuallyAssertion DescribedAs(string description)
@@ -71,6 +110,7 @@ public sealed class EventuallyAssertion
         using var timeout = new CancellationTokenSource(_timeout, _timeProvider);
         using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, timeout.Token);
         var token = linked.Token;
+        var (condition, describeLastValue) = _start();
         var checks = 0;
         Exception? lastError = null;
 
@@ -81,7 +121,7 @@ public sealed class EventuallyAssertion
                 checks++;
 
                 // WaitAsync bounds conditions that ignore the token.
-                if (await _condition(token).WaitAsync(token).ConfigureAwait(false))
+                if (await condition(token).WaitAsync(token).ConfigureAwait(false))
                 {
                     telemetry.Passed();
                     return;
@@ -110,7 +150,9 @@ public sealed class EventuallyAssertion
 
         cancellationToken.ThrowIfCancellationRequested();
 
-        var error = lastError is null ? string.Empty : $" The last check failed: {lastError.Message}";
+        var error = lastError is not null
+            ? $" The last check failed: {lastError.Message}"
+            : describeLastValue?.Invoke() is { } value ? $" The last value was {value}." : string.Empty;
         throw new EventuallyAssertionException(
             $"Waited {_timeout} for {_description}, checking {checks} time(s).{error}",
             lastError);

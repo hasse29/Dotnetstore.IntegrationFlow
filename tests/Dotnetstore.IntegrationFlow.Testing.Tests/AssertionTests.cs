@@ -340,6 +340,113 @@ public class EventuallyTests
             error.Message);
     }
 
+    public static TheoryData<object?, string> Values => new()
+    {
+        { 2, "2" },
+        { 1.5, "1.5" },
+        { null, "null" },
+        { "pending", "\"pending\"" },
+        { new List<int> { 1, 2 }, "[1, 2]" },
+        { Enumerable.Range(1, 100), "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, ...]" },
+        { new string('a', 600), "\"" + new string('a', 499) + "..." },
+    };
+
+    [Theory]
+    [MemberData(nameof(Values))]
+    public async Task Timeout_reports_the_last_value(object? value, string described)
+    {
+        var time = new FakeTimeProvider();
+        var verify = Eventually
+            .That(_ => Task.FromResult(value), _ => false)
+            .PollingEvery(TimeSpan.FromMinutes(1))
+            .WithTimeProvider(time)
+            .VerifyAsync(Token);
+
+        time.Advance(TimeSpan.FromSeconds(10));
+
+        var error = await Assert.ThrowsAsync<EventuallyAssertionException>(() => verify);
+        Assert.EndsWith($"checking 1 time(s). The last value was {described}.", error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_single_use_sequence_is_left_to_the_condition()
+    {
+        var queue = new Queue<int>([1, 2, 3]);
+
+        // Reading it takes the items away, as a data reader or a channel would.
+        IEnumerable<int> Drain()
+        {
+            while (queue.TryDequeue(out var item))
+            {
+                yield return item;
+            }
+        }
+
+        await Eventually.That(_ => Task.FromResult(Drain()), items => items.Count() == 3).VerifyAsync(Token);
+    }
+
+    [Fact]
+    public async Task A_sequence_is_not_read_again_to_describe_it()
+    {
+        var reads = 0;
+
+        IEnumerable<int> Lazy()
+        {
+            reads++;
+            yield return 1;
+        }
+
+        var time = new FakeTimeProvider();
+        var verify = Eventually
+            .That(_ => Task.FromResult(Lazy()), items => items.Count() > 1)
+            .PollingEvery(TimeSpan.FromMinutes(1))
+            .WithTimeProvider(time)
+            .VerifyAsync(Token);
+
+        time.Advance(TimeSpan.FromSeconds(10));
+
+        var error = await Assert.ThrowsAsync<EventuallyAssertionException>(() => verify);
+        Assert.Contains("a sequence, which is not read again", error.Message, StringComparison.Ordinal);
+        Assert.Equal(1, reads);
+    }
+
+    [Fact]
+    public async Task A_second_verification_does_not_report_what_the_first_saw()
+    {
+        var time = new FakeTimeProvider();
+        var never = new TaskCompletionSource<int>();
+        var observation = Task.FromResult(5);
+        var assertion = Eventually
+            .That(_ => observation, _ => false)
+            .PollingEvery(TimeSpan.FromMinutes(1))
+            .WithTimeProvider(time);
+
+        async Task<string> FailureAsync()
+        {
+            var verify = assertion.VerifyAsync(Token);
+            time.Advance(TimeSpan.FromSeconds(10));
+            return (await Assert.ThrowsAsync<EventuallyAssertionException>(() => verify)).Message;
+        }
+
+        Assert.Contains("The last value was 5.", await FailureAsync(), StringComparison.Ordinal);
+
+        observation = never.Task;
+
+        Assert.DoesNotContain("The last value", await FailureAsync(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task An_expected_value_passes()
+    {
+        var count = 3;
+
+        await Eventually.That(_ => Task.FromResult(--count), value => value == 0)
+            .PollingEvery(TimeSpan.FromMilliseconds(1))
+            .VerifyAsync(Token);
+
+        Assert.Equal(0, count);
+    }
+
     [Fact]
     public async Task A_condition_that_ignores_the_token_is_still_bounded()
     {

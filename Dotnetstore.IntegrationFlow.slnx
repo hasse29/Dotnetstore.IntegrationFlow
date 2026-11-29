@@ -12,6 +12,7 @@
     <Project Path="src/Dotnetstore.IntegrationFlow.SqlServer/Dotnetstore.IntegrationFlow.SqlServer.csproj" />
     <Project Path="src/Dotnetstore.IntegrationFlow.Testing.Xunit/Dotnetstore.IntegrationFlow.Testing.Xunit.csproj" />
     <Project Path="src/Dotnetstore.IntegrationFlow.Testing/Dotnetstore.IntegrationFlow.Testing.csproj" />
+    <Project Path="src/Dotnetstore.IntegrationFlow.Wolverine/Dotnetstore.IntegrationFlow.Wolverine.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Dotnetstore.IntegrationFlow.Architecture.Tests/Dotnetstore.IntegrationFlow.Architecture.Tests.csproj" />
@@ -24,5 +25,6 @@
     <Project Path="tests/Dotnetstore.IntegrationFlow.SqlServer.Tests/Dotnetstore.IntegrationFlow.SqlServer.Tests.csproj" />
     <Project Path="tests/Dotnetstore.IntegrationFlow.Testing.Tests/Dotnetstore.IntegrationFlow.Testing.Tests.csproj" />
     <Project Path="tests/Dotnetstore.IntegrationFlow.Testing.Xunit.Tests/Dotnetstore.IntegrationFlow.Testing.Xunit.Tests.csproj" />
+    <Project Path="tests/Dotnetstore.IntegrationFlow.Wolverine.Tests/Dotnetstore.IntegrationFlow.Wolverine.Tests.csproj" />
   </Folder>
 </Solution>

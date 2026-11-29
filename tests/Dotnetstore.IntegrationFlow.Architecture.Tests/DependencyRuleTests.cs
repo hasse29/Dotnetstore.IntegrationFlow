@@ -18,6 +18,7 @@ public class DependencyRuleTests
         ["SqlServer"] = (["Core"], ["Testcontainers.MsSql", "Microsoft.Data.SqlClient", "Respawn"]),
         ["Testing"] = (["Core", "Engine"], []),
         ["Testing.Xunit"] = (["Testing"], ["xunit.v3.extensibility.core"]),
+        ["Wolverine"] = (["Core"], ["WolverineFx"]),
     };
 
     [Fact]
@@ -35,6 +36,7 @@ public class DependencyRuleTests
     [InlineData("SqlServer")]
     [InlineData("Testing")]
     [InlineData("Testing.Xunit")]
+    [InlineData("Wolverine")]
     public void Source_project_has_only_allowed_references(string project)
     {
         var document = XDocument.Load(

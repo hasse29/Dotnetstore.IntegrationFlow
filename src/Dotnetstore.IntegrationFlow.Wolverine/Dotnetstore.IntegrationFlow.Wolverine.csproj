@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Description>Wolverine adapter for Dotnetstore.IntegrationFlow: observes sent, handled and failed messages.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WolverineFx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Dotnetstore.IntegrationFlow.Core/Dotnetstore.IntegrationFlow.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../../shared/MessageLog.cs" Link="MessageLog.cs" />
+  </ItemGroup>
+
+</Project>

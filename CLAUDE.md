@@ -26,6 +26,7 @@ Updated 2026-11-29. Sections 1–23 below are the **original specification**. Th
 | `SqlServer` | SQL Server container and data reset | Core |
 | `RabbitMQ` | RabbitMQ container, publishing, broker observation | Core |
 | `MassTransit` | In-process observation of a MassTransit v8 bus | Core |
+| `Wolverine` | In-process observation of Wolverine 6 (not yet released) | Core |
 | `Testing` | Event, ordering, eventual and consistency assertions | Core, Engine |
 | `Testing.Xunit` | xUnit v3 fixture | Testing |
 

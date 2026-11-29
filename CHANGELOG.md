@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org). Below 1.0, a minor version may change the public API.
 
+## 0.6.0 (unreleased)
+
+- New package `Dotnetstore.IntegrationFlow.Wolverine`: observes the messages Wolverine 6 sends, handles and fails.
+- `Eventually.That(observe, isExpected)` reports the last observed value when it times out.
+
 ## 0.5.0 (2026-11-29)
 
 - **Changed:** reset now keeps the rows of Entity Framework's `__EFMigrationsHistory`, in PostgreSQL and SQL Server. Before, a default reset deleted them and the next migration failed. Remove the name from `ExcludedTables` to get the old behavior.

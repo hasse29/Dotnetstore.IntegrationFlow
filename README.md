@@ -20,7 +20,7 @@ The first one brings the engine and the assertions with it. Without it, add `Dot
 
 For SQL Server, add `Dotnetstore.IntegrationFlow.SqlServer` (see [SQL Server](docs/providers/sqlserver.md)).
 
-To observe a MassTransit v8 application, also add `Dotnetstore.IntegrationFlow.MassTransit` (see [MassTransit](docs/providers/masstransit.md)).
+To observe a MassTransit v8 application, also add `Dotnetstore.IntegrationFlow.MassTransit` (see [MassTransit](docs/providers/masstransit.md)). For a Wolverine application, add `Dotnetstore.IntegrationFlow.Wolverine` (see [Wolverine](docs/providers/wolverine.md)).
 
 ## Example
 
@@ -55,6 +55,7 @@ await observer.ShouldContain<OrderCreated>()
 | `SqlServer` | SQL Server container and data reset |
 | `RabbitMQ` | RabbitMQ container, publishing and message observation |
 | `MassTransit` | Observation of published, consumed and faulted messages (MassTransit v8) |
+| `Wolverine` | Observation of sent, handled and failed messages (Wolverine 6) |
 | `Testing` | Event, eventual and consistency assertions |
 | `Testing.Xunit` | xUnit v3 fixture |
 
@@ -78,6 +79,7 @@ Without Docker: `dotnet test --filter-not-trait "Category=Docker" --ignore-exit-
 - [SQL Server](docs/providers/sqlserver.md)
 - [RabbitMQ](docs/providers/rabbitmq.md)
 - [MassTransit](docs/providers/masstransit.md)
+- [Wolverine](docs/providers/wolverine.md)
 - [Writing a resource](docs/providers/writing-a-resource.md)
 - [Environment lifecycle](docs/concepts/lifecycle.md)
 - [Diagnostics](docs/concepts/diagnostics.md)
