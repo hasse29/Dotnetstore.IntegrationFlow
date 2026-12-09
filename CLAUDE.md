@@ -16,7 +16,7 @@ Updated 2026-11-29. Sections 1–23 below are the **original specification**. Th
 
 ## Released
 
-`0.1.0`–`0.6.0` are on NuGet. All packages share one version.
+`0.1.0`–`0.8.0` are on NuGet. All packages share one version.
 
 | Package (`Dotnetstore.IntegrationFlow.*`) | Provides | References |
 |---|---|---|
@@ -48,7 +48,7 @@ Samples: `samples/OrderWorkflow` and `samples/MassTransitOrders`. Shared interna
 
 ## Not built
 
-HTTP mocking, Aspire, NUnit, a .NET 11 target, benchmarks and compatibility tests across versions. Do not start one without being asked.
+HTTP mocking, Aspire, NUnit, benchmarks and compatibility tests across versions. Do not start one without being asked.
 
 ## Working
 
@@ -178,7 +178,7 @@ Use the following technology choices unless there is a documented reason to chan
 |---|---|
 | C# | Primary language |
 | .NET 10 | Primary target framework |
-| .NET 11 | Additional target after compatibility verification |
+| .NET 11 | Additional target (every project targets `net10.0` and `net11.0`) |
 | Microsoft.Extensions.DependencyInjection | Dependency injection |
 | Microsoft.Extensions.Hosting | Hosting abstractions |
 | Microsoft.Extensions.Logging | Logging |

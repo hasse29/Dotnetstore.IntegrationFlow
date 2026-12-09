@@ -2,6 +2,14 @@
 
 Versions follow [semantic versioning](https://semver.org). Below 1.0, a minor version may change the public API.
 
+## 0.8.0 (2026-12-09)
+
+- Every package now targets .NET 11 as well as .NET 10. Building the repository needs the .NET 11 SDK.
+
+## 0.7.0 (2026-11-29)
+
+- The `OrderWorkflow` sample passes the delivery's cancellation token when it acknowledges a message. The packages did not change.
+
 ## 0.6.0 (2026-11-29)
 
 - New package `Dotnetstore.IntegrationFlow.Wolverine`: observes the messages Wolverine 6 sends, handles and fails.
