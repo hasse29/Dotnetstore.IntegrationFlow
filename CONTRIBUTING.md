@@ -4,7 +4,7 @@ Thank you for helping. For anything larger than a small fix, open an issue first
 
 ## Build and test
 
-You need the .NET 10 SDK, and Docker with Linux containers for the container tests.
+You need the .NET 11 SDK and the .NET 10 runtime, and Docker with Linux containers for the container tests.
 
 ```sh
 dotnet build

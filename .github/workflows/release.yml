@@ -18,6 +18,8 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-dotnet@v6
         with:
+          # The SDK comes from global.json; the tests also run on the .NET 10 runtime.
+          dotnet-version: 10.0.x
           global-json-file: global.json
       - run: dotnet build --configuration Release
       - run: dotnet test --configuration Release --no-build

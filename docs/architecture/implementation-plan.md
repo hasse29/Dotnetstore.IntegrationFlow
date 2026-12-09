@@ -92,8 +92,8 @@ Latest stable versions on nuget.org on 2026-11-28, except where noted. Not yet r
 | MinVer | 8.0.0 | Version from Git tags; needs Git |
 
 - Central Package Management with transitive pinning.
-- `global.json`: SDK `10.0.303`, `rollForward: latestFeature`, and `"test": { "runner": "Microsoft.Testing.Platform" }`.
-- Target `net10.0`. .NET 11 is released and installed here; add `net11.0` once CI passes on it.
+- `global.json`: SDK `11.0.101`, `rollForward: latestFeature`, and `"test": { "runner": "Microsoft.Testing.Platform" }`.
+- Target `net10.0` and `net11.0`, set once in `Directory.Build.props`. Package versions stay on the 10.x lines so that `net10.0` consumers are not pushed to 11.x packages.
 - Assertions in our own tests use xUnit `Assert`. No assertion or mocking library; fakes are hand-written.
 
 ## 5. Core interfaces and enums

@@ -8,7 +8,7 @@ Start real infrastructure, observe messages and wait for results, without sleeps
 
 ## Installation
 
-The packages are on NuGet and require .NET 10:
+The packages are on NuGet and target .NET 10 and .NET 11:
 
 ```sh
 dotnet add package Dotnetstore.IntegrationFlow.Testing.Xunit
@@ -63,7 +63,7 @@ Project names start with `Dotnetstore.IntegrationFlow.`.
 
 ## Build and test
 
-Requires the .NET 10 SDK. The container tests also need Docker with Linux containers.
+Requires the .NET 11 SDK and the .NET 10 runtime, because every project targets both. The container tests also need Docker with Linux containers.
 
 ```sh
 dotnet build

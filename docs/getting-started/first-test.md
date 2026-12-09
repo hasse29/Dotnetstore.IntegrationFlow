@@ -2,7 +2,7 @@
 
 This tests the [order workflow sample](../../samples/OrderWorkflow): an HTTP request saves an order in PostgreSQL and publishes `OrderCreated`; a consumer then marks the order as processed.
 
-You need the .NET 10 SDK, Docker with Linux containers, and xUnit v3. The packages are not on NuGet yet, so reference the projects under `src/`: `Testing.Xunit`, `PostgreSql` and `RabbitMQ`. Add `Microsoft.AspNetCore.Mvc.Testing` to host the application.
+You need .NET 10 or .NET 11, Docker with Linux containers, and xUnit v3. The packages are not on NuGet yet, so reference the projects under `src/`: `Testing.Xunit`, `PostgreSql` and `RabbitMQ`. Add `Microsoft.AspNetCore.Mvc.Testing` to host the application.
 
 ## 1. Describe the environment
 
