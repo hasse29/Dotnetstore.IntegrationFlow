@@ -20,7 +20,7 @@ public sealed class ObserverTests : IAsyncLifetime
 
     private static CancellationToken Token => TestContext.Current.CancellationToken;
 
-    private IMessageBus Bus => _host!.Services.GetRequiredService<IMessageBus>();
+    private IMessageBus Bus => _host!.MessageBus();
 
     public async ValueTask InitializeAsync()
     {

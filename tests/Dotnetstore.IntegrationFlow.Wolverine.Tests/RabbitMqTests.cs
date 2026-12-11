@@ -37,7 +37,7 @@ public sealed class RabbitMqTests
         using var host = builder.Build();
         await host.StartAsync(Token);
 
-        await host.Services.GetRequiredService<IMessageBus>().PublishAsync(new Remote(8));
+        await host.MessageBus().PublishAsync(new Remote(8));
 
         await observer.Handled.ShouldContain<Remote>().Within(Window).VerifyAsync(Token);
         await observer.Sent.ShouldContain<Remote>().VerifyAsync(Token);
