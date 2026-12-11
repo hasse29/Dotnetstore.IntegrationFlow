@@ -8,7 +8,7 @@ An application using Wolverine could only be tested by the effects of its messag
 
 ## Decision
 
-- A separate package, `Wolverine`, referencing Core only, for Wolverine `[6.65.1, 7.0.0)`.
+- A separate package, `Wolverine`, referencing Core only, for Wolverine `[7.0.1, 8.0.0)`.
 - Register a keyed wire tap and an extension that enables it on all listeners, senders and local queues, so the application needs no change.
 - Wolverine reports success both for a send and for a handled message. They are told apart by `Envelope.Attempts`, which is zero for a send. This was measured, not documented by Wolverine, and is covered by tests.
 - Log names follow Wolverine: `Sent`, `Handled`, `Failed`.
