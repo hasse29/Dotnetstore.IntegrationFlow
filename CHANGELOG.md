@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org). Below 1.0, a minor version may change the public API.
 
-## Unreleased
+## 0.9.0 (2026-12-11)
 
 - The `Wolverine` package now observes Wolverine 7 (`[7.0.1, 8.0.0)`); Wolverine 6 is no longer supported.
 - Dependencies updated: Npgsql 11, Microsoft.Data.SqlClient 8, Microsoft.Extensions.Logging.Abstractions 11. MassTransit stays on v8 because v9 is commercial.
