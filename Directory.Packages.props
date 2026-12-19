@@ -13,7 +13,7 @@
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.1" />
     <PackageVersion Include="MinVer" Version="8.0.0" />
     <PackageVersion Include="Npgsql" Version="11.0.0" />
-    <PackageVersion Include="RabbitMQ.Client" Version="7.3.0" />
+    <PackageVersion Include="RabbitMQ.Client" Version="7.3.1" />
     <PackageVersion Include="Respawn" Version="7.0.0" />
     <!-- Pinned: Microsoft.Data.SqlClient 6.1 asks for a version with known vulnerabilities. -->
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
